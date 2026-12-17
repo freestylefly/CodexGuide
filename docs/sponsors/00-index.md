@@ -18,6 +18,15 @@ permalink: /sponsors/
     <span>提供 ChatGPT、Claude 等 AI 订阅开通与充值服务，支持自助下单、快速到账与售后支持。</span>
   </a>
   <div class="sponsor-card">
+    <a class="sponsor-primary-link" href="https://www.dreamto.ai/?utm_source=awesome-gpt-image-2" target="_blank" rel="noopener noreferrer">
+      <img src="/assets/sponsors/dreamto.jpg" alt="DreamTo" loading="lazy">
+      <strong>DreamTo</strong>
+    </a>
+    <span>AI API 平台，Day 0 接入热门 AI 模型，较官方价格最高节省 90%。GPT Image 低至 $0.004/张，Nano Banana 系列低至 $0.01/张。</span>
+    <span>注册即享 10 张 Nano Banana 图片、2 条 MiniMax H3 视频免费生成额度，MiniMax H3 Image 无限免费使用。</span>
+    <a class="sponsor-action-link" href="https://www.dreamto.ai/?utm_source=awesome-gpt-image-2" target="_blank" rel="noopener noreferrer">立即注册 DreamTo，免费领取生成额度 →</a>
+  </div>
+  <div class="sponsor-card">
     <a class="sponsor-primary-link" href="https://apixo.ai/zh?utm_source=github&amp;utm_medium=sponsorship&amp;utm_campaign=codex_guide&amp;utm_content=brand_mention" target="_blank" rel="noopener noreferrer">
       <img src="/assets/sponsors/apixo-ai-stacked-on-black.png" alt="APIXO AI" width="90" height="90" loading="lazy">
       <strong>APIXO AI：一站式 AI 视频制作与多模态创作平台</strong>
