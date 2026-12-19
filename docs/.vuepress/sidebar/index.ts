@@ -102,6 +102,7 @@ export default sidebar({
         "16-android-remote-control.md",
         "17-desktop-pet.md",
         "18-codex-profiles.md",
+        "19-archify-diagrams.md",
       ],
     },
   ],
