@@ -56,6 +56,7 @@ export const recipeItemsSource: NavbarDocItem[] = [
   { file: "recipes/16-android-remote-control.md", icon: "mobile" },
   { file: "recipes/17-desktop-pet.md", icon: "cat" },
   { file: "recipes/18-codex-profiles.md", icon: "terminal" },
+  { file: "recipes/20-seedream-menu-layers.md", icon: "palette" },
 ];
 
 export const manualItemsSource: NavbarDocItem[] = [

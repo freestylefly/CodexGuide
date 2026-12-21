@@ -12,13 +12,13 @@ permalink: /recipes/
 
 # 实战案例库
 
-这里收集可复现、可改写、可迁移到真实工作流里的 Codex 使用案例。当前版本已收录 18 个案例，覆盖 Skill、MCP、浏览器自动化、知识库、临床文献综述、移动端协同、命名本地环境、个性化工作台、设计稿、团队协作、远程排障和 CI 自动修复。
+这里收集可复现、可改写、可迁移到真实工作流里的 Codex 使用案例。当前版本已收录 19 个案例，覆盖 Skill、MCP、浏览器自动化、知识库、临床文献综述、移动端协同、命名本地环境、个性化工作台、设计稿、团队协作、远程排障和 CI 自动修复。
 
 ## 当前案例概览
 
 | 类型 | 已收录案例 | 适合学习什么 |
 | --- | --- | --- |
-| 内容生产与表达 | PPT Skill、Draw.io MCP、HyperFrames | 把一句话需求转成演示文稿、架构图和动画视频 |
+| 内容生产与表达 | PPT Skill、Draw.io MCP、HyperFrames、Seedream 图层拆分 | 制作演示文稿、架构图、动画视频和可编辑海报 |
 | 知识库与个人工作台 | Obsidian、LLM Wiki、Notion MCP | 在笔记、Wiki、知识空间中组织资料和生成内容 |
 | 医学科研与证据整理 | 临床文献综述 | 把研究问题拆成 PICO、证据表、局限性和安全边界 |
 | 移动协同与个性化工作台 | 安卓手机远程操控、Hatch Pet、桌面宠物 | 在手机端跟进桌面任务，并用自定义宠物和桌面状态反馈优化工作台体验 |
@@ -27,7 +27,7 @@ permalink: /recipes/
 | 本地环境与身份边界 | codex-profiles | 为 CLI 和命名 Desktop 窗口选择独立本地状态，并理解仍然共享的 OS 与服务端边界 |
 | 发布与工程运维 | DKFile、云服务器远程修 Bug、GitHub Actions CI 修复 | 从本地/远程环境到自动修复流程的完整闭环 |
 
-## 18 个案例清单
+## 19 个案例清单
 
 | 编号 | 案例 | 核心场景 | 推荐入口 | 验证重点 |
 | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ permalink: /recipes/
 | 16 | [Codex × 安卓手机：扫码连接，远程操控](../recipes/16-android-remote-control.md) | 手机端配对并管理桌面任务 | ChatGPT App / Desktop App | 账号一致、网络、防火墙、连接状态 |
 | 17 | [Codex × 桌面宠物：显示任务状态](../recipes/17-desktop-pet.md) | 用桌面宠物显示任务进度和完成状态 | 桌面 App | 宠物唤醒、任务状态、提醒反馈 |
 | 18 | [Codex × codex-profiles：分开个人与工作环境](../recipes/18-codex-profiles.md) | 为不同 Codex 场景选择独立本地状态 | CLI / macOS App | CODEX_HOME、命名窗口、账号与安全边界 |
+| 20 | [Codex × Seedream：把商品海报拆为可交付的图层](../recipes/20-seedream-menu-layers.md) | 将海报拆为可检查的素材，再手工排版并验收 | CLI / Skill 或 MCP | 层级、透明度、坐标和印刷规格 |
 
 ## 怎么选择先看哪个
 
