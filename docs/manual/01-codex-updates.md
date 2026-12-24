@@ -3,7 +3,7 @@ description: "近期 Codex 更新中文摘要，依据 OpenAI 官方 ChatGPT & C
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-11-02。本文依据 [OpenAI ChatGPT & Codex changelog](https://learn.chatgpt.com/docs/changelog) 整理，仅摘要其中与 Codex 直接相关的更新，不代表对合并更新流的逐项翻译；功能开放范围、账号计划、地区限制、模型可用性与版本号，请以官方原文为准。
+官方资料最后核对日期：2026-12-24。本文依据 [OpenAI ChatGPT & Codex changelog](https://learn.chatgpt.com/docs/changelog) 整理，仅摘要其中与 Codex 直接相关的更新，不代表对合并更新流的逐项翻译；功能开放范围、账号计划、地区限制、模型可用性与版本号，请以官方原文为准。
 :::
 
 # 近期Codex更新
@@ -13,6 +13,8 @@ description: "近期 Codex 更新中文摘要，依据 OpenAI 官方 ChatGPT & C
 
 <div class="codex-update-layout">
 <nav class="codex-update-months" aria-label="2026 年 Codex 更新月份导航">
+  <a href="#december-2026">2026 年 12 月</a>
+  <a href="#november-2026">2026 年 11 月</a>
   <a href="#october-2026">2026 年 10 月</a>
   <a href="#september-2026">2026 年 9 月</a>
   <a href="#august-2026">2026 年 8 月</a>
@@ -34,9 +36,338 @@ description: "近期 Codex 更新中文摘要，依据 OpenAI 官方 ChatGPT & C
 
 <div class="codex-update-content">
 
+<h2 id="december-2026">2026 年 12 月</h2>
+
+[官方原文：December 2026](https://learn.chatgpt.com/docs/changelog#month-2026-12)
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-23</p>
+
+### Codex CLI <span class="codex-update-version">0.180.0</span>
+
+`codex exec` 与 `codex review` 新增 `--effort` 设置推理强度，本地运行同时支持 `--verbosity` 与 `--reasoning-summary`；本地 `codex exec` 也可直接控制 service tier、approval reviewer、web search 与 memory reads。符合条件的 `workspace-write` 会话默认启用自动审批审查，同时继续尊重显式配置与托管策略。
+
+Codex 现可在 TUI 和 `codex exec` 中持续跟踪长耗时 MCP 任务并显示实时进度；turn 运行期间也可新建会话、按名称或 ID 恢复 thread 或打开设置。分屏视图两端均可打开文件链接，本地文档与媒体交由桌面应用打开，源码位置留在侧边栏。本轮还修复了 `/export` 漏导未加载消息、Cloud 断线重连避免重复发送、自动上下文压缩计入待发送文本、Windows 外部编辑器按键异常、RTL 排版以及 Linux 沙盒符号链接与挂载点权限问题，并默认启用轮转 TUI 诊断日志。
+
+[官方原文：Codex CLI 0.180.0](https://github.com/openai/codex/releases/tag/rust-v0.180.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-17</p>
+
+### Codex CLI <span class="codex-update-version">0.179.0</span>
+
+新增 `Ctrl+X` 后按 `o` 隐藏双侧边栏以专注对话（不丢失草稿）；选择模式支持 Vim 风格移动复制对话文本，并可按 `Enter` 打开链接。Agents overview 支持置顶 Cloud 任务；macOS 与 Linux 的 TUI 侧边栏支持打开并在文件管理器中定位文件；分组记录可展开查看单条命令；`/mcp login` 支持自动补全 MCP server 名称。
+
+安全与稳定性方面，无沙盒重试受限命令需重新单独审批，符号链接访问目录时保持只读沙盒限制，临时 HTTP 启动失败的 MCP 工具会在后续 turn 自动恢复；同时修复 WSL 仅 PNG 剪贴板图片粘贴、Cloud 断线重连重复或残缺回复等问题，并为 Linux ARM64 内置静态链接 ripgrep、跨模型请求复用 HTTP 连接。
+
+[官方原文：Codex CLI 0.179.0](https://github.com/openai/codex/releases/tag/rust-v0.179.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-15</p>
+
+### Codex CLI <span class="codex-update-version">0.178.0</span>
+
+未显式配置模型的符合条件个人与企业账号新建对话默认使用 GPT-6.3 Astra，并可通过“Try in this thread”仅在当前会话切换。受支持对话中可单独运行 `/goal` 后再发送任务，使用 `/persistent` 开关 Persistent mode，并用 `Tab` 引导正在运行或休眠中的当前 turn。
+
+Windows 用户可通过实验性 `/agents` 打开 Cloud 对话，在 Cloud 对话中输入 `$` 选择上传技能、内置技能或已安装插件技能。本地对话可直接从 `/statusline` 选择自定义 MCP 状态栏；`/status` 显示受支持 provider 与网关的月度消费并在达到 70% 与 85% 限额时提醒；`codex exec --json` 补齐工具调用、hook 提示、子 agent 活动和警告标识。修复项涵盖切换/恢复/分叉会话的权限与目录保留、Cloud 重连消息恢复、沙盒工作区元数据只读保护，以及 Unix 关闭时清理残留本地 MCP 子进程。
+
+[官方原文：Codex CLI 0.178.0](https://github.com/openai/codex/releases/tag/rust-v0.178.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-14</p>
+
+### Chat 与 Work 合并，macOS 桌面端推出 Skydive
+
+ChatGPT 将原 Chat 与 Work 合并为统一对话入口，用户可在同一对话中完成提问、建站、云端文件编辑与内置浏览器操作，既可从 Instant 自动切换至更高推理，也可手动调节推理档位；**Codex 在桌面端仍保持独立**。该更新面向 Web、桌面端与移动端的 Plus、Pro 和 Business 用户逐步推出（Enterprise 从 beta 起步并由管理员分配角色权限）。在 Plus、Pro 和 Business 计划下，ChatGPT 与 Codex 现共享用量额度，Instant 文本回复不计入该额度，但自动升档至更高推理或生成图片会计入。
+
+同日，ChatGPT macOS 桌面端推出 **Skydive**，支持通过语音或文字控制 Mac，并在任务执行过程中持续开口实时引导点击、输入和滚动。
+
+[官方原文：Chat 与 Work 合并](https://learn.chatgpt.com/docs/whats-new/chat-and-work) · [Changelog 说明](https://learn.chatgpt.com/docs/changelog#codex-2026-12-14-chat-and-work) · [Skydive](https://learn.chatgpt.com/docs/changelog#codex-2026-12-14-skydive)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-11</p>
+
+### GPT-6.3 Astra 与 Persistent mode 登陆 Codex
+
+GPT-6.3 Astra 在 ChatGPT、Codex 和 Responses API（`gpt-6.3-astra`）推出，重点强化软件工程、界面设计、复杂分析与原生音视频理解能力，可直接观看视频或聆听录音以验证并改进构建结果。
+
+同步推出 **Persistent mode**：在桌面端 Codex 中选择 GPT-6.3 Astra 并点击推理滑块旁的 `∞` 按钮后，模型可围绕单个复杂请求持续工作数小时（Responses API 中的 persistent reasoning beta 最长支持 24 小时），自主检查进度并多路径试错，但会消耗显著更多 token。同日发布的 Codex CLI `0.177.3` 也将 GPT-6.3 Astra 设为内置目录默认模型，并支持 Amazon Bedrock 与 Google Cloud Vertex AI（隐藏两平台不支持的 Persistent 或 Fast 选项）。
+
+[官方原文：GPT-6.3 Astra](https://learn.chatgpt.com/docs/whats-new/gpt-63-astra) · [Codex CLI 0.177.3](https://github.com/openai/codex/releases/tag/rust-v0.177.3)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-11</p>
+
+### Codex CLI <span class="codex-update-version">0.177.0</span>
+
+Cloud 对话支持使用 `/plugins` 搜索已安装的 ChatGPT 插件并通过自动补全提及；在对话、side chat 与 Command Center 任务之间切换时，保留实时输出和编辑状态。Vim 模式加入数字计数（如 `3w`、`2dd`）与 `P`、`X`、`S` 键位；Dot 对话可展示自动化审查卡片与任务状态；支持复用现有凭据经托管网关导出 OpenTelemetry 信号。
+
+修复项包括确保自动压缩期间发送的 steering 消息送达下一轮请求、重提提示时保留插件提及、慢环境下项目指令加载超时放宽至 5 分钟、防止 hook 控制的 shell/patch 参数泄露到模型元数据，以及恢复 worker 时保留工作区元数据沙盒保护。同日及次日另发布 `0.176.1 / 0.177.1 / 0.177.3 / 0.177.4` 维护与目录更新补丁。
+
+[官方原文：Codex CLI 0.177.0](https://github.com/openai/codex/releases/tag/rust-v0.177.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-10</p>
+
+### Codex app 与 iOS 更新 <span class="codex-update-version">26.1209 / 1.2026.336</span>
+
+桌面端 26.1209 在侧边栏 Projects 菜单新增“全部折叠项目”，在 Code Review 中加入 Recents 历史记录和“默认折叠测试文件”开关，草稿选中文本粘贴 URL 可直接转为链接，并改进未完成 PR 评论草稿保留、未保存页面离开提示、Windows/Linux 西里尔键盘布局终端复制粘贴、steering 失败回队列与 worktree 完整性校验。
+
+iOS 端 1.2026.336 为 Cloud 任务和登录 ChatGPT 的配对电脑新增朗读（Read Aloud），支持从文件查看器直接分享文件，以及在环境选择器中搜索 Cloud 电脑与已保存环境；同时优化断线重连后的消息保序、无保存环境附加图片与配对主机 worktree 变更角标统计。
+
+[官方原文：Codex app 26.1209](https://learn.chatgpt.com/docs/changelog#codex-2026-12-10-app) · [ChatGPT for iOS 1.2026.336](https://learn.chatgpt.com/docs/changelog#codex-2026-12-10-mobile)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-09</p>
+
+### Codex CLI <span class="codex-update-version">0.175.0</span>
+
+新增 `codex exec --cloud` 用于在脚本中运行或恢复 Cloud 任务并以 JSON 流式输出结果，同时正式移除旧版 `codex cloud` 与 `codex apply` 命令。`/diff` 在子目录执行时也会展示整个 worktree 的暂存、未暂存与未跟踪变更；`config.toml` 新增 `tui.max_conversation_width` 控制宽屏对话宽度；支持 Unicode 快捷键、`/status` 展示自定义 provider 限流，以及 Agent Plugins 在 `plugin.json` 中声明 hooks。
+
+本轮同时弃用 `-c` / `--config` 并限制其仅用于旧配置键（建议使用专用参数或 `config.toml`），并修复 WSL 剪贴板图片加载卡顿、非 ASCII 键盘 `Ctrl+C`/`Ctrl+D`、`--add-dir` 目录保留与 `--approve-for-me` 跨会话串用等问题。
+
+[官方原文：Codex CLI 0.175.0](https://github.com/openai/codex/releases/tag/rust-v0.175.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-08 / 2026-12-04</p>
+
+### Codex app <span class="codex-update-version">26.1204 / 26.1201</span>
+
+26.1204（12 月 8 日推送至 macOS 与 Linux，Windows 随后通过 Microsoft Store 推送）支持在 PR 评论中查看并复制审阅者建议替换或删除的代码行，支持从 SSH 项目文件的 Open 菜单直接下载副本到本地，并在自动审查因多次拒绝中止时展示最后拦截动作及原因；企业管理员可通过受管配置禁用本地 Codex 会话、桌面 pets 或仅禁止创建 pet。
+
+26.1201 新增草稿拼写检查开关与按站点记住浏览器下载许可，并改进集成终端回滚位置保持、worktree 恢复进度提示、fork 到新 worktree 时避免复制嵌套 worktree，以及修复 Windows 使用 WSL profile 无法启动的问题。
+
+[官方原文：Codex app 26.1204](https://learn.chatgpt.com/docs/changelog#codex-2026-12-08-app) · [Codex app 26.1201](https://learn.chatgpt.com/docs/changelog#codex-2026-12-04-app)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-04</p>
+
+### Codex CLI <span class="codex-update-version">0.174.0</span>
+
+新增 `codex --cloud` 与 `codex resume --cloud` 直接在终端启动或恢复 Cloud 对话，支持 `--env <ENV_ID>` 并按项目记忆所选环境。Agent Command Center 合并展示本地与 Cloud 任务，开启 `features.tui_workspace` 后可在宽屏终端并排停靠任务列表；`/diff` 支持侧边并排查看，打开文件引用会高亮完整行范围，受支持终端还可直接在回复中预览本地 Markdown 图片。
+
+`/config` 新增推理摘要模式（Auto / Concise / Detailed / None）；终端登录默认提供 Google Cloud Vertex AI 与自定义网关引导设置；`/status` 升级为标签页报告并支持复制单项或全部信息。本轮还修复了 Cloud 长对话断线恢复（支持 `Ctrl+R`）、Linux/Windows 符号链接沙盒限制、`codex exec` 审批继承、多行粘贴防误提交和 RTL 混排显示；远程插件安装开始校验压缩包摘要与签名，内置 ripgrep 升级至 16.0.0。
+
+[官方原文：Codex CLI 0.174.0](https://github.com/openai/codex/releases/tag/rust-v0.174.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-02</p>
+
+### GPT-5.6 Sol 与 GPT-5.6 Terra 在 Codex 中退役
+
+自 2026-12-02 起，Codex 对大多数用户从模型选择器中移除了 GPT-5.6 Sol 与 GPT-5.6 Terra。用户可先继续在已有会话中工作；自 **2026-12-23** 起，在受影响会话中发送新消息时，Codex 将自动切换至替代模型：
+
+- `GPT-5.6 Sol` → `GPT-6.2 Sol`
+- `GPT-5.6 Terra` → `GPT-6.1 Terra`
+
+[官方原文：GPT-5.6 退役说明](https://learn.chatgpt.com/docs/changelog#codex-2026-12-02-gpt-56-retirement) · [模型迁移参考](https://learn.chatgpt.com/docs/models#gpt-56-sol-and-terra-retirement)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-02</p>
+
+### Codex CLI <span class="codex-update-version">0.173.0</span>
+
+自定义状态栏支持左、中、右对齐或平铺展开；终端 Markdown 增强 Mermaid 流程图箭头多行标签及部分数学公式渲染；默认共享 MCP 连接并兼容要求以 `initialize` 作为首个请求的旧版 MCP server。受支持的同步命令与 MCP 工具 hook 可设置 `onFailure = block`，在 `PreToolUse` 检查失败时阻止工具执行；管理员可通过 `features.daemon_updates = false` 禁止自动与手动守护进程更新；省略 `config_server.oauth` 时会自动发现配置服务器的 OAuth 端点。
+
+修复项涵盖磁盘文件替换后侧边栏预览自动刷新、粘贴图片路径自动生成私有副本、Agents overview 实时同步 Cloud 状态、重载配置即时生效审批与 Guardian 策略、WebSocket 拒收原因上报，以及精简 npm 包体积。
+
+[官方原文：Codex CLI 0.173.0](https://github.com/openai/codex/releases/tag/rust-v0.173.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-12-01</p>
+
+### Codex app 与 iOS 更新 <span class="codex-update-version">26.1123 / 1.2026.328</span>
+
+桌面端 26.1123 支持在 Code Review 中查看、搜索并增删 GitHub PR 标签，支持自定义标签页和会话的数字导航快捷键，并在 macOS 与 Windows 上新增“空闲时自动更新应用”选项；12 月 2 日更新使 dot Activity 面板支持按天分组、状态筛选和隐藏定时任务，同时改进回复生成中搜索历史消息与 Review 刷新失败保留旧 diff。
+
+iOS 端 1.2026.328 支持在可用环境下创建与编辑 Codex Cloud 环境，Cloud side chat 可持久化保存并重开，Ask Codex 快捷指令支持选择模型与项目；同时优化任务链接直接在 App 内打开、手动配对键盘显示及置顶列表状态同步。
+
+[官方原文：Codex app 26.1123](https://learn.chatgpt.com/docs/changelog#codex-2026-12-01-app) · [ChatGPT for iOS 1.2026.328](https://learn.chatgpt.com/docs/changelog#codex-2026-12-01-mobile)（核对日期：2026-12-24）
+
+</article>
+
+<h2 id="november-2026">2026 年 11 月</h2>
+
+[官方原文：November 2026](https://learn.chatgpt.com/docs/changelog#month-2026-11)
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-25 / 2026-11-23</p>
+
+### Codex app 与 iOS 更新 <span class="codex-update-version">26.1120 / 1.2026.321</span>
+
+桌面端 26.1120 支持将 CSV 文件直接预览为表格并在同一标签页切换源码编辑，打开新 Markdown 文件时会记住上次选择的源码或预览模式；修复 Windows 长路径分支审查统计、含大体积内嵌媒体的 HTML 预览问题，11 月 24 日更新保证本地会话即使被安全检查中止，steering 消息仍保持可见且顺序正确。
+
+iOS 端 1.2026.321 允许配置 Recents 显示全部会话、仅本机发起会话或不显示，支持直接复制任务消息中的链接，并改进下拉刷新速度、置顶与自定义分组排序、Cloud 重复提示及设备旋转后的任务定位。
+
+[官方原文：ChatGPT for iOS 1.2026.321](https://learn.chatgpt.com/docs/changelog#codex-2026-11-25-mobile) · [Codex app 26.1120](https://learn.chatgpt.com/docs/changelog#codex-2026-11-23-app)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-24</p>
+
+### Codex CLI <span class="codex-update-version">0.172.0</span>
+
+支持从搜索结果与对话记录直接跟随 thread 链接打开已保存会话及嵌套子 agent；受支持的斜杠命令新增 `Tab` 参数补全（如 `/mcp lo` 补全为 `/mcp login`）；agent command center 支持用 `Shift+Up` / `Shift+Down` 在任务组间跳转。带缓存工具列表的可选 stdio MCP server 默认在首次调用工具时按需启动；`config.toml` 支持为单个已连接 app 工具设置 approval reviewer；app-server 客户端在设置或登录时可选择 Amazon Bedrock Runtime。
+
+本轮还修复了 `codex exec resume` 保留沙盒权限与工作目录、跨操作系统远程会话路径一致性、流式响应立即上报 provider 错误与 API 消费限额、中断父 turn 时保留子 agent 排队回复以及 Cloud 延迟回复就地更新；Code Mode 全面改用 gRPC。
+
+[官方原文：Codex CLI 0.172.0](https://github.com/openai/codex/releases/tag/rust-v0.172.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-20</p>
+
+### Codex CLI <span class="codex-update-version">0.171.0</span>
+
+模型目录新增 GPT-6.2 Sol 与 GPT-6.2 Astra，并将 Sol 设为目录默认项。默认启用 TUI workspace，可在主对话旁并排打开可搜索的文档预览、图片预览和子 agent 记录。
+
+非 Vim 输入框新增可配置的撤销/重做快捷键（支持恢复附件与大段粘贴）；新增 `codex exec --remote <ADDR>` 在现有 app server 上启动或恢复非交互会话；新增 `/rc` 与 `/remote` 在终端管理本地远程控制并展示配对码；开启 `tui_extensions_statusline` 后可通过 `/statusline` 选择或编写自定义 MCP 状态栏。同时修复切换会话丢失草稿/排队消息、切换目录丢失权限配置、聚合 diff 丢失早期改动及企业 MCP 无 refresh token 登录等问题。
+
+[官方原文：Codex CLI 0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-19 / 2026-11-18</p>
+
+### Codex app、iOS 与 CLI 更新 <span class="codex-update-version">26.1117 / 1.2026.314 / 0.170.0</span>
+
+桌面端 26.1117 支持在文件查看器中直接浏览 ZIP 压缩包目录并免解压预览 PDF 与图片；11 月 20 日更新修复长本地会话运行期间近期活动消失的问题。
+
+iOS 端 1.2026.314（含 1.2026.315 性能优化）支持在兼容配对电脑上持久化保存并重开 side chat，推出可切换 Cloud 或配对电脑项目的新项目选择器，支持按代码块和 diff 切换自动换行，并在 iPad 上支持 `Command + N` 新建任务。CLI 0.170.0 在 TUI 中加入实时语音通话的 WebRTC 协商、OpenTelemetry HTTP exporter 自动刷新认证头与跨环境同名 MCP server 实验支持，并修复超大 WebSocket 请求回退 HTTP、MCP OAuth 竞态、Cloud 自动重连恢复及 Windows 沙盒权限保留。
+
+[官方原文：Codex app 26.1117](https://learn.chatgpt.com/docs/changelog#codex-2026-11-19-app) · [ChatGPT for iOS 1.2026.314](https://learn.chatgpt.com/docs/changelog#codex-2026-11-18-mobile) · [Codex CLI 0.170.0](https://github.com/openai/codex/releases/tag/rust-v0.170.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-17</p>
+
+### Work 与 Codex 新增 <span class="codex-update-version">GPT-6.2 Astra / Sol</span>
+
+GPT-6.2 Astra 与 GPT-6.2 Sol 正式登陆 ChatGPT Work、Codex 与 Responses API。Astra 适合跨服务排查缺陷、复杂代码改动验证与按模板生成汇报幻灯片等高难度项目；Sol 适合日常编码、写作与多步骤工作流，在相同付费计划下可完成比 GPT-6.1 Sol 更多的任务。
+
+Codex 与 Work 共享用量额度。Pro $200 订阅用户可在 Ultrafast 模式下使用 GPT-6.2 Sol；Pro $500 订阅用户以及由管理员开启后的符合条件 Enterprise / Edu 工作区，可将 GPT-6.2 Sol 与 GPT-6.2 Astra 均用于 Ultrafast 模式。
+
+[官方原文：GPT-6.2 更新说明](https://learn.chatgpt.com/docs/whats-new/gpt-62-astra-sol) · [Changelog 公告](https://learn.chatgpt.com/docs/changelog#codex-gpt-62-astra)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-13</p>
+
+### Codex CLI <span class="codex-update-version">0.169.0 / 0.168.0</span>
+
+0.169.0 为可选终端 workspace 加入多标签页 side chat 并支持重启后重开；agent command center 支持按名称、提示预览或工作目录搜索历史任务；全屏记录支持开启“Collapse turn details”折叠已完成活动；支持在终端内直接增改自定义模型 provider 与通过设备码登录网关；诊断报告编辑器新增 `Ctrl+S` 本地保存 ZIP；macOS/Linux 可选 Cloud 连接支持发图、选模型及归档/恢复会话；`codex exec` 在未信任目录保持禁用项目配置与 MCP，需显式传入 `--trust` 保存信任。
+
+0.168.0 新增 `Sessions → Model providers` 设置新建会话默认 provider，推出 `features.tui_workspace` 并排 side chat（支持拖拽分栏与 `leader z` 缩放），支持为音频模型附加录音、开启 `features.image_generation_animation` 生成或编辑动图 GIF、在 tmux（Ghostty/Kitty）中显示图片预览与 pets，并新增 `osc777` 终端通知及按登录账号过滤本地历史。
+
+[官方原文：Codex CLI 0.169.0](https://github.com/openai/codex/releases/tag/rust-v0.169.0) · [Codex CLI 0.168.0](https://github.com/openai/codex/releases/tag/rust-v0.168.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-12 / 2026-11-10</p>
+
+### Codex app 与 iOS 更新 <span class="codex-update-version">26.1111 / 26.1106 / 1.2026.307</span>
+
+桌面端 26.1111（含 11 月 17/18 日更新）为本地会话标题菜单新增 fork 选项（Git 项目可直接 fork 至新 worktree），并为受支持 AWS 区域的 Amazon Bedrock 模型选择器加入 GPT-6.2 Sol 与 GPT-6.2 Astra，同时修复 `$` 价格与链接误渲染为数学公式和富文本复制丢格式的问题。26.1106 支持应用退出或崩溃重开后自动恢复过去 24 小时内同账号的本地中断会话，并修复切换账号导致侧边栏项目和置顶任务消失的问题。
+
+iOS 端 1.2026.307 支持在全屏输入框粘贴图片与文件并打开已发送附件，Windows 主机目录选择器支持切换磁盘驱动器，支持语音听写批注，并改进运行中 Cloud 任务消息保活、展开命令卡输出、iPad/iPhone Duo 键盘工具栏与无摄像头手动配对。
+
+[官方原文：Codex app 26.1111](https://learn.chatgpt.com/docs/changelog#codex-2026-11-12-app) · [Codex app 26.1106](https://learn.chatgpt.com/docs/changelog#codex-2026-11-10-app) · [ChatGPT for iOS 1.2026.307](https://learn.chatgpt.com/docs/changelog#codex-2026-11-10-mobile)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-11 / 2026-11-06</p>
+
+### Codex CLI <span class="codex-update-version">0.167.2 / 0.167.0</span>
+
+0.167.0 新增 `codex agents --no-daemon` 打开 agent command center，并在会话选择器中标记未读结果、支持跨后端切换并保留草稿；支持撰写时预览本地图片附件与点击记录路径查看图片；登录页“Sign in another way”汇总 API key 与云端 provider（新增 `gcp_setup_wizard`）；`/experimental` 支持启用 macOS/Windows 系统代理；审批提示展开时可直接查看 patch 详情。修复项包括切换 provider 后仍可查看历史会话、`Ctrl+L` 清屏保留 `Ctrl+T` 历史及自动压缩计入失败响应保留输出。
+
+随后的 0.167.2 在 Google Cloud Vertex AI 上默认启用增量工具更新（如需关闭，可在 `config.toml` 的 `[features]` 下设置 `incremental_tools_legacy_gcp = false`）。
+
+[官方原文：Codex CLI 0.167.2](https://github.com/openai/codex/releases/tag/rust-v0.167.2) · [Codex CLI 0.167.0](https://github.com/openai/codex/releases/tag/rust-v0.167.0)（核对日期：2026-12-24）
+
+</article>
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-11-05 / 2026-11-03 / 2026-11-02</p>
+
+### Codex app 与 iOS 更新 <span class="codex-update-version">26.1103 / 26.1029 / 1.2026.300</span>
+
+桌面端 26.1103 加快了 macOS 与 Windows 的首页、已有会话首屏、PDF 预览与代码审查加载速度，并修复 macOS 无语言设置时集成终端非 ASCII 字符显示异常；26.1029 使内置浏览器支持按住按键类交互控件，并修复搜索过早报零结果问题。
+
+iOS 端 1.2026.300 支持在全屏输入框内直接添加、预览和移除附件，并将任务已读状态与受支持主机跨设备同步；follow-up 默认引导运行中任务，同时改进回复批注引用、自定义 provider 参数保持、发送失败附件重试与跨布局草稿保留。
+
+[官方原文：Codex app 26.1103](https://learn.chatgpt.com/docs/changelog#codex-2026-11-05-app) · [Codex app 26.1029](https://learn.chatgpt.com/docs/changelog#codex-2026-11-03-app) · [ChatGPT for iOS 1.2026.300](https://learn.chatgpt.com/docs/changelog#codex-2026-11-02-mobile)（核对日期：2026-12-24）
+
+</article>
+
 <h2 id="october-2026">2026 年 10 月</h2>
 
-[官方原文：October 2026](https://learn.chatgpt.com/docs/changelog#october-2026)
+[官方原文：October 2026](https://learn.chatgpt.com/docs/changelog#month-2026-10)
+
+<article class="codex-update-entry">
+
+<p class="codex-update-date">2026-10-29</p>
+
+### Codex app <span class="codex-update-version">26.1027</span>
+
+Windows 端指向 `%LOCALAPPDATA%\Microsoft\WindowsApps\chatgpt-desktop.exe` 的快捷方式在应用更新后继续有效；10 月 31 日补丁新增应用退出或崩溃重开时的“Resume / Keep paused”提示，覆盖过去 24 小时内同一 ChatGPT 账号下中断的本地会话。本轮还修复了 Git 分支切换失败时的状态恢复，可保留原有的已暂存与未暂存变更划分。
+
+[官方原文：Codex app 26.1027](https://learn.chatgpt.com/docs/changelog#codex-2026-10-29-app)（核对日期：2026-12-24）
+
+</article>
 
 <article class="codex-update-entry">
 
