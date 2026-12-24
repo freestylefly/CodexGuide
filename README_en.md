@@ -185,10 +185,10 @@ The CodexGuide WeChat community has a one-time CNY 9.9 entry fee. The small thre
 This repository prioritizes official sources and marks important pages with review dates where possible. The current structure references:
 
 - [Codex product overview](https://openai.com/codex/)
-- [Codex and ChatGPT plans](https://help.openai.com/en/articles/11369540-codex-in-chatgpt)
-- [Official Codex documentation](https://developers.openai.com/codex/)
-- [Official Codex CLI documentation](https://developers.openai.com/codex/cli/)
-- [Official Codex Cloud documentation](https://developers.openai.com/codex/cloud/)
+- [Codex and ChatGPT plans](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+- [Official Codex documentation](https://learn.chatgpt.com/docs)
+- [Official Codex CLI documentation](https://learn.chatgpt.com/docs/codex/cli)
+- [Official Codex Cloud documentation](https://learn.chatgpt.com/docs/cloud)
 - [openai/codex source repository](https://github.com/openai/codex)
 
 ## Contributing

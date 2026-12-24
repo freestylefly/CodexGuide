@@ -162,6 +162,10 @@ model:     gpt-5.5   /model to change
 directory: /workspace/docker-health-demo
 ```
 
+::: tip 模型版本说明
+上方输出与截图录制于 Codex CLI `v0.130.0`。`gpt-5.5` 已于 2026-10-14 从 ChatGPT 登录的 Codex 中退役，当前版本默认会显示较新模型（如 `gpt-6.3-astra` / `gpt-6.2-sol`），但远程连接流程本身保持一致。
+:::
+
 ![remote-bug-fix-codex-login-check](https://cdn.canghecode.com/codexguide/docs/images/remote-bug-fix-codex-login-check.png)
 
 到这里，远程连接就成功了。你本地的 Codex 已经"站在"远程服务器的项目目录里了。

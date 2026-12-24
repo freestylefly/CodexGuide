@@ -3,7 +3,7 @@ description: "Codex 平台差异指南，集中说明 macOS、Windows、Linux �
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-13。本文参考 [ChatGPT 桌面 App](https://learn.chatgpt.com/docs/app)、[Windows App](https://learn.chatgpt.com/docs/windows/windows-app)、[Linux App](https://learn.chatgpt.com/docs/linux/linux-app)、[WSL](https://learn.chatgpt.com/docs/windows/wsl)、[Sandbox](https://learn.chatgpt.com/docs/sandboxing)、[Appshots](https://learn.chatgpt.com/docs/appshots)、[Computer History](https://learn.chatgpt.com/docs/customization/computer-history) 与 [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) 整理。平台支持、Preview 状态和桌面功能会继续变化，请以官方页面与当前客户端为准。
+官方资料最后核对日期：2026-12-24。本文参考 [ChatGPT 桌面 App](https://learn.chatgpt.com/docs/app)、[Windows App](https://learn.chatgpt.com/docs/windows/windows-app)、[Linux App](https://learn.chatgpt.com/docs/linux/linux-app)、[WSL](https://learn.chatgpt.com/docs/windows/wsl)、[Sandbox](https://learn.chatgpt.com/docs/sandboxing)、[Skydive](https://learn.chatgpt.com/docs/features/skydive)、[Appshots](https://learn.chatgpt.com/docs/appshots)、[Computer History](https://learn.chatgpt.com/docs/customization/computer-history) 与 [Record & Replay](https://learn.chatgpt.com/docs/extend/record-and-replay) 整理。平台支持、Preview 状态和桌面功能会继续变化，请以官方页面与当前客户端为准。
 :::
 
 # macOS、Windows、Linux 与 WSL 使用区别
@@ -25,6 +25,7 @@ description: "Codex 平台差异指南，集中说明 macOS、Windows、Linux �
 | 常见项目路径 | `/Users/<username>/project` | `C:\Users\<username>\project` | `/home/<username>/project` | `/home/<username>/project` |
 | 沙盒实现 | macOS Seatbelt | Windows 原生沙盒 | Linux `bubblewrap` | Linux `bubblewrap` |
 | Computer Use | 支持，可在后台运行 | 支持，会占用前台桌面 | 以当前官方支持为准 | 由 Windows App 和当前环境决定 |
+| Skydive | 支持（macOS 26+，Pro / Business Premium） | 支持（Windows 10 2004+ / 11，逐步推送） | 不支持 | 由 Windows App 提供 |
 | Appshots | 支持 | 支持 | 当前官方页面未说明支持 | 由 Windows App 提供 |
 | Computer History | 支持，macOS 限定 | 不支持 | 不支持 | 不支持 |
 | Record & Replay | 支持，macOS 限定 | 不支持 | 不支持 | 不支持 |
@@ -267,6 +268,16 @@ Linux 和 WSL2 是否支持相同的桌面操作能力，要根据当前安装�
 
 ---
 
+## Skydive 的平台与快捷键差异
+
+**Skydive** 是面向桌面端的实时语音/文字电脑操控入口，可在你说话或打字的同时跨应用点击、输入、滚动并在屏幕上批注：
+
+- **支持系统**：支持 **macOS 26 及以上** 和 **Windows 10 2004（build 19041）及以上 / Windows 11**（Windows 端按账号逐步推送）；Linux 与 WSL2 原生环境暂不支持。
+- **套餐与地区**：Pro（100 / 200 / 500，上线初期覆盖 EEA、英国与瑞士以外的受支持地区；`Fastest` 档位仅限 Pro 500）与 Business Premium 席位可用。
+- **打开与急停快捷键**：可在桌面端 `Settings → Integrations → Skydive` 查看或修改打开快捷键（Windows 默认 `Ctrl + Shift + Space`，macOS 示例为 `⌃Space`）；执行中随时可在 1 秒内连按两次 `Esc` 立即停止（Windows 需在 Skydive 输入框之外按下）。
+
+---
+
 ## Appshots 快捷键不同
 
 Appshots 可以把电脑当前打开的窗口发送给 ChatGPT 或 Codex。你可以把它理解成给当前窗口拍一张“带文字信息的快照”：Codex 不仅能看到窗口画面，还可能读取应用提供的文字内容。
@@ -336,8 +347,10 @@ Linux Desktop App 目前仍处于 Preview，也就是预览阶段。它已经可
 
 不同发行版的安装方式也不一样：Ubuntu 和 Debian 使用 `.deb` 安装包，Fedora 使用 `.rpm` 安装包，Arch Linux 则需要运行官方提供的安装脚本。
 
-::: tip
-Linux App 可以安装，并不代表它已经具备 macOS 和 Windows App 的全部功能。使用 Computer Use、Appshots、远程控制等桌面功能前，建议先查看对应的官方页面，确认 Linux 当前是否支持。
+::: tip 近期平台兼容性补充
+- **Linux**：Codex CLI `0.179.0+` 已为 Linux ARM64 内置静态链接 `ripgrep`，并持续加固 Linux 沙盒对符号链接和挂载点的只读/边界限制。
+- **Windows / WSL**：桌面端 `26.1201+` 修复了 Windows 使用 WSL profile 无法启动的问题；Codex CLI `0.178.0+` 起 Windows 用户可通过实验性 `/agents` 打开 Cloud 对话。
+- Linux App 可以安装，并不代表它已经具备 macOS 和 Windows App 的全部功能。使用 Computer Use、Appshots、远程控制等桌面功能前，建议先查看对应的官方页面，确认 Linux 当前是否支持。
 :::
 
 ---

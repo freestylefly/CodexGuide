@@ -6,7 +6,7 @@ description: "使用 codex-profiles 为个人、工作或客户环境选择独�
 本文最后核对日期：2026-07-13，基于
 [codex-profiles v0.7](https://github.com/Ducksss/codex-profiles/tree/v0.7.0)。
 Codex 和 ChatGPT Desktop 的实际行为仍应以
-[OpenAI Codex 文档](https://developers.openai.com/codex/)和当前客户端为准。
+[OpenAI Codex 文档](https://learn.chatgpt.com/docs)和当前客户端为准。
 :::
 
 # Codex × codex-profiles：分开个人与工作环境
@@ -132,4 +132,4 @@ SSH key、Git 凭证或系统钥匙串时，应使用不同的操作系统用户
 
 - [codex-profiles README](https://github.com/Ducksss/codex-profiles)
 - [codex-profiles 安全模型](https://github.com/Ducksss/codex-profiles/blob/main/SECURITY.md)
-- [OpenAI Codex 文档](https://developers.openai.com/codex/)
+- [OpenAI Codex 文档](https://learn.chatgpt.com/docs)
