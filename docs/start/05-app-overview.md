@@ -3,7 +3,7 @@ description: "Codex 基本组成说明，介绍对话、项目、本地文件夹
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。本章参考 [ChatGPT desktop app](https://learn.chatgpt.com/docs/app)、[Projects and chats](https://learn.chatgpt.com/docs/projects)、[Settings](https://learn.chatgpt.com/docs/reference/settings)、[Skills & Plugins](https://learn.chatgpt.com/docs/skills-and-plugins)、[Scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=app) 和 [Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) 等官方资料。
+官方资料最后核对日期：2026-12-24。本章参考 [ChatGPT desktop app](https://learn.chatgpt.com/docs/app)、[Projects and chats](https://learn.chatgpt.com/docs/projects)、[Skydive](https://learn.chatgpt.com/docs/features/skydive)、[Settings](https://learn.chatgpt.com/docs/reference/settings)、[Skills & Plugins](https://learn.chatgpt.com/docs/skills-and-plugins)、[Scheduled tasks](https://learn.chatgpt.com/docs/automations?surface=app) 和 [Agent approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) 等官方资料。
 
 原 Codex App 文档现已并入 ChatGPT 桌面 App 文档。不同系统、地区、客户端版本、账号套餐和工作区策略下，界面名称与可用功能可能略有差异。
 :::
@@ -12,7 +12,7 @@ description: "Codex 基本组成说明，介绍对话、项目、本地文件夹
 
 ## ChatGPT 桌面 App 与 Codex
 
-打开 ChatGPT 桌面 App 后，可以选择使用 ChatGPT 或 Codex。ChatGPT 更适合日常问答，Codex 则更适合处理需要读取、创建或修改文件的任务，例如写代码、改文档和整理资料。
+打开 ChatGPT 桌面 App 后，可以选择使用 ChatGPT 或 Codex。ChatGPT 已将原来的 Chat 与 Work 合并为统一对话入口，适合日常问答、文档创作与云端网页任务；**Codex 则在桌面 App 中继续保持独立**，更适合直接围绕本地代码库、文件夹、终端与多任务 Worktree 工作。
 
 ![在 ChatGPT 与 Codex 之间切换](https://cdn.canghecode.com/yanyan/20261012142438748.png)
 
@@ -24,7 +24,7 @@ description: "Codex 基本组成说明，介绍对话、项目、本地文件夹
 2. **功能栏右边是对话侧边栏**，可以新建聊天，也可以找到置顶对话、项目和最近使用的对话。
 3. **页面中间是工作区**，用于输入要求并查看 ChatGPT 的回复和处理结果。
 
-工作区上方可以选择 **聊天** 或 **工作**。如果只是提问、讨论想法，可以使用聊天；如果希望 ChatGPT 创建文档、整理文件或完成一项明确的任务，可以使用工作。
+自 2026 年 12 月更新起，Plus、Pro 和 Business 账号正在逐步将原「聊天（Chat）」与「工作（Work）」标签合并到同一个对话框中：可以从 Instant 起步，由系统在复杂任务时自动升档，或点击输入框中的模型名称手动调节推理档位（若尚未推送到你的账号，仍会看到旧版「聊天 / 工作」切换按钮）。
 
 确定使用方式后，就可以在下方的输入框中描述需求。需要时，还可以添加文件、选择项目、调用插件、切换模型或调整权限。
 ![ChatGPT 页面主要区域](https://cdn.canghecode.com/yanyan/20261012142818105.png)
@@ -34,18 +34,18 @@ description: "Codex 基本组成说明，介绍对话、项目、本地文件夹
 切换到 Codex 后，页面同样可以从左到右分为三个区域：
 
 1. **最左侧是功能栏**，用于在首页、任务记录、插件等功能之间切换。
-2. **功能栏右边是项目与对话侧边栏**，上方可以新建对话，下方会显示项目和最近使用的对话。
-3. **页面中间是任务工作区**，用于输入任务、查看 Codex 的执行过程，以及检查生成或修改的文件。
+2. **功能栏右边是项目与对话侧边栏**，上方可以新建对话，下方会显示项目和最近使用的对话（Projects 菜单支持一键“全部折叠项目”）。
+3. **页面中间是任务工作区**，用于输入任务、查看 Codex 的执行过程，以及检查生成或修改的文件（支持 CSV 表格预览、ZIP 压缩包免解压预览，以及退出或崩溃重开后自动恢复过去 24 小时内同账号的本地中断会话）。
 
-开始任务时，可以直接新建一次临时对话，也可以先选择项目或打开本地文件夹。一次性任务使用临时对话即可；如果需要围绕同一批文件持续工作，使用项目会更方便。
+开始任务时，可以直接新建一次临时对话，也可以先选择项目或打开本地文件夹。一次性任务使用临时对话即可；如果需要围绕同一批文件持续工作，使用项目会更方便。本地会话标题菜单也支持直接 fork 会话（在 Git 项目中可直接 fork 到新的 Worktree）。
 
-选好工作位置后，在中间的输入框中说明想完成的任务。输入框还可以添加上下文、切换模型和调整权限，后面会分别介绍这些功能。
+选好工作位置后，在中间的输入框中说明想完成的任务。输入框还可以添加上下文、切换模型（如选择 `GPT-6.3 Astra` 时可点击推理滑块旁的 `∞` 按钮开启长耗时 `Persistent mode`）和调整权限，后面会分别介绍这些功能。
 
 ![image.png](https://cdn.canghecode.com/yanyan/20261012143149412.png)
 
 
 ::: tip 截图仅供定位
-Codex 更新较快。如果截图中的按钮名称或位置与当前客户端不同，请以实际客户端和 OpenAI 官方文档为准。
+Codex 更新较快（例如 Chat 与 Work 合并、新模型控件等）。如果截图中的按钮名称或位置与当前客户端不同，请以实际客户端和 OpenAI 官方文档为准。
 :::
 
 ## 对话、项目和本地文件夹
@@ -213,14 +213,15 @@ Memories 与聊天记录、个人指令并不是一回事。具体的开启方�
 
 ![image.png](https://cdn.canghecode.com/yanyan/20261012150209626.png)
 
-### Browser 与 Computer Use
+### Browser、Computer Use 与 Skydive
 
-这两个功能可以帮助 Codex 使用浏览器和电脑上的其他应用：
+这几项功能可以帮助 ChatGPT 与 Codex 使用浏览器和电脑上的其他应用：
 
-- **Browser**：让 Codex 打开网页、查找信息，还可以在你允许后下载或上传文件。
+- **Browser**：让 Codex 打开网页、查找信息，还可以在你允许后下载或上传文件（支持按站点记住下载许可）。
 - **Computer Use**：让 Codex 像人一样查看屏幕、点击按钮和输入内容。例如，可以让它打开一个应用并完成指定操作。
+- **Skydive**：2026 年 12 月在桌面 App 推出的实时操控界面（支持 macOS 26+ 及 Windows 10 2004+/11，面向 Pro 及 Business Premium 逐步开放）。在语音模式下，Skydive 可实时查看屏幕画面并听取麦克风指令，在你说话的过程中就开始点击、输入与滚动，也可以随时开口打断、文字纠偏或连按两次 `Esc` 立即停止。
 
-在 macOS 上第一次使用 Computer Use 时，系统可能会询问是否允许屏幕录制和辅助功能。按照页面提示授权后，Codex 才能看到并操作其他应用。
+在 macOS 上第一次使用 Computer Use 或 Skydive 时，系统可能会询问是否允许屏幕录制、辅助功能或麦克风权限。按照页面提示授权后，才能正常查看并操作其他应用。
 
 macOS 和 Windows 的 Computer Use 运行方式并不完全相同，具体区别见 [Computer Use 的工作方式不同](./15-platforms.md#computer-use-的工作方式不同)。
 

@@ -3,7 +3,7 @@ description: "Codex 沙盒与审批指南：面向新手解释为什么 Codex �
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。本文依据 [Sandbox](https://learn.chatgpt.com/docs/sandboxing)、[Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)、[Permissions](https://learn.chatgpt.com/docs/permissions)、[Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)、[Windows sandbox](https://learn.chatgpt.com/docs/windows/windows-sandbox) 和 [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) 整理。
+官方资料最后核对日期：2026-12-24。本文依据 [Sandbox](https://learn.chatgpt.com/docs/sandboxing)、[Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)、[Permissions](https://learn.chatgpt.com/docs/permissions)、[Rules](https://learn.chatgpt.com/docs/agent-configuration/rules)、[Windows sandbox](https://learn.chatgpt.com/docs/windows/windows-sandbox) 和 [Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) 整理。
 :::
 
 # 沙盒与审批
@@ -12,7 +12,7 @@ Codex 能读取代码、修改文件、执行命令。这些操作需要受控�
 
 沙盒和审批就是这套边界。
 
-对于绝大多数人而言，使用默认的工作区沙盒和按请求审批就够了。如果希望保留沙盒边界，同时减少手动确认，可以打开 `Auto-review`；敏感项目或高风险操作则更适合保留用户审批。本文章旨在让你更好地理解 Codex 的沙盒机制和审批策略，同时补充一些进阶用法。
+对于绝大多数人而言，使用默认的工作区沙盒和按请求审批就够了。自 Codex CLI `0.180.0` 起，符合条件的 `workspace-write` 会话已默认启用 `Auto-review` 自动审核，同时继续尊重显式配置与企业托管策略；敏感项目或高风险操作则建议显式保留用户审批（`approvals_reviewer = "user"`）。本文章旨在让你更好地理解 Codex 的沙盒机制和审批策略，同时补充一些进阶用法。
 
 当你在利用沙盒和权限机制来约束 Codex 行为的时候，你已经在实践 `Harness Engineering `，即“约束工程” 。
 
@@ -34,7 +34,7 @@ Codex 启动时会根据目录状态自动推荐权限：
 
 - 版本控制目录（带有.git文件夹）：`Auto`，也就是 `workspace-write + on-request`。
 - 非版本控制目录（不带有.git文件夹）：`read-only`。
-- 某些情况下，Codex 会先保持 `read-only`，直到你明确信任当前工作目录。
+- 某些情况下，Codex 会先保持 `read-only`，直到你明确信任当前工作目录。在非交互的 `codex exec` / `codex review` 中，未信任目录默认会保持禁用项目级 `.codex` 配置与 MCP（即使传了 `--sandbox workspace-write`），如需启用可显式传入 `--trust`。
 
 日常开发最常用的是
 1. 沙盒设置：workspace write（工作区写入）
@@ -81,13 +81,13 @@ approvals_reviewer = "user"
 
 **不要轻易使用完全访问。** 它等于拆掉了所有沙盒限制，Codex 可以写入系统文件、访问任意网络。如果正在做删除数据、部署到生产环境或批量修改文件之类的操作，用完全访问会把风险放大。CLI 里的 `--dangerously-bypass-approvals-and-sandbox`（别名 `--yolo`）就是这个模式。
 
-另外，即使在「工作区」模式下，下面这些路径也会被只读保护：
+另外，即使在「工作区」模式下，下面这些路径也会被只读保护（包括通过符号链接、junction 或 bind mount 访问以及多目录重叠的场景）：
 
 - `.git` 目录（你的版本控制数据）
 - `.agents` 目录（你的 agents 配置）
 - `.codex` 目录（Codex 自身的配置）
 
-这些路径在默认 `workspace-write` 策略下是只读保护区。Codex 可以读取它们，但不能直接写入里面的内容。
+这些路径在默认 `workspace-write` 策略下是只读保护区。Codex 可以读取它们，但不能直接写入里面的内容。如果一条沙盒命令失败后尝试**不带沙盒限制重试**，Codex 也会要求单独重新审批。
 
 ## 审批策略
 
@@ -120,7 +120,7 @@ Auto-review 相当于：当 Codex 越过沙盒边界时，不是直接呈现给�
 
 **沙盒内允许的操作，不会经过 Auto-review。** 所以它不会改变日常操作的沙盒边界。
 
-Auto-review 不会扩大沙盒边界。它不会扩展 Codex 的 workspace，不会自动给它网络权限，也不会让危险命令绕过沙盒。如果 reviewer agent 拒绝请求，或审查过程失败、超时，该操作都不会执行。Codex 需要改用更安全的方法，或根据当前审批配置和产品界面决定下一步。
+Auto-review 不会扩大沙盒边界。它不会扩展 Codex 的 workspace，不会自动给它网络权限，也不会让危险命令绕过沙盒。如果 reviewer agent 拒绝请求，或审查过程失败、超时，该操作都不会执行；在桌面端因连续拒绝导致本轮中止时，界面也会展示最后被拦截的操作及原因，方便你决定如何继续。
 
 底层配置：
 
@@ -130,7 +130,7 @@ approvals_reviewer = "auto_review"
 ```
 
 - `approval_policy` 决定什么时候产生审批请求。`on-request` 表示沙盒内操作继续执行，越过沙盒边界时才请求审批。
-- `approvals_reviewer` 决定审批请求交给谁。默认是 `"user"`，即直接呈现给用户；改成 `"auto_review"` 后，符合条件的审批请求会先交给 reviewer agent。
+- `approvals_reviewer` 决定审批请求交给谁。设为 `"user"` 时直接呈现给用户；设为 `"auto_review"` 时符合条件的审批请求会先交给 reviewer agent。自 CLI `0.180.0` 起，符合条件的 `workspace-write` 会话已默认使用自动审核，但仍尊重显式设置的 `approvals_reviewer = "user"` 与托管策略；同时 `config.toml` 也支持为单个已连接 app 工具单独指定 approval reviewer。
 
 这两个字段要一起理解。只写 `approvals_reviewer = "auto_review"` 不会让 Codex 主动产生更多审批请求；它只是改变已有审批请求的处理人。也就是说，Auto-review 的前提仍然是 `approval_policy` 处在会产生交互审批的模式，比如 `"on-request"` 或 `granular`。
 

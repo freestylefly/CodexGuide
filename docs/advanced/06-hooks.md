@@ -3,7 +3,7 @@ description: "Codex Hooks 入门指南，说明 Hooks 的用途、配置位置�
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。本文依据 [Codex Hooks 官方文档](https://learn.chatgpt.com/docs/hooks) 和 [Codex Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) 整理。
+官方资料最后核对日期：2026-12-24。本文依据 [Codex Hooks 官方文档](https://learn.chatgpt.com/docs/hooks) 和 [Codex Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) 整理。
 :::
 
 # Hooks
@@ -102,6 +102,8 @@ Hooks 绑定在 Codex 的固定生命周期节点上，而不是随机触发。
   -> SessionStart
 用户提交提示词
   -> UserPromptSubmit
+每次模型请求前后
+  -> PreModelRequest / PostModelRequest
 Codex 准备调用工具
   -> PreToolUse
 如果工具需要额外权限
@@ -368,7 +370,7 @@ MCP tool Hook 有几个边界：
 
 - 它只使用现有 MCP 连接，不会启动或重连 Server。
 - 它同步执行，不会另行请求工具审批，也不会触发其他 Hook。
-- 明确返回的受支持拒绝可以阻止操作；Server 缺失、工具不可用、错误或超时本身不会阻止操作。
+- 明确返回的受支持拒绝可以阻止操作；默认情况下 Server 缺失、工具不可用、错误或超时不会阻止操作，但自 Codex CLI `0.173.0` 起，受支持的同步 `command` 与 `mcp_tool` Hook 可设置 `onFailure = "block"`，让失败的 `PreToolUse` 检查直接阻断工具执行。
 - `SessionStart` 可能早于 MCP Server 就绪；`SessionEnd` 不支持 MCP tool Hook。
 
 ## 超时、大输出与后台运行

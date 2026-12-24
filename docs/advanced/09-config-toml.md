@@ -3,7 +3,7 @@ description: "Codex config.toml 配置指南，说明模型、沙盒、审批、
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。本文参考 [Codex config basic](https://developers.openai.com/codex/config-basic)、[Codex config advanced](https://developers.openai.com/codex/config-advanced)、[Codex config reference](https://developers.openai.com/codex/config-reference) 与 [openai/codex config docs](https://github.com/openai/codex/blob/main/docs/config.md)整理。
+官方资料最后核对日期：2026-12-24。本文参考 [Codex config basic](https://learn.chatgpt.com/docs/config-file/config-basics)、[Codex config advanced](https://learn.chatgpt.com/docs/config-file/advanced-config)、[Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference) 与 [openai/codex config docs](https://github.com/openai/codex/blob/main/docs/config.md) 整理。
 :::
 
 # 配置文件 config.toml
@@ -25,7 +25,7 @@ description: "Codex config.toml 配置指南，说明模型、沙盒、审批、
 .codex/config.toml
 ```
 
-Codex 只会在你信任项目后加载项目级 `.codex/` 配置。它会从项目根目录向当前工作目录逐层读取配置，同一个字段离当前目录越近，优先级越高。
+Codex 只会在你信任项目后加载项目级 `.codex/` 配置（在 `codex exec` / `codex review` 中可使用 `--trust` 显式保存信任）。它会从项目根目录向当前工作目录逐层读取配置，同一个字段离当前目录越近，优先级越高。
 
 项目长期规则仍建议写到仓库内的 `AGENTS.md`，项目默认行为可以写进 `.codex/config.toml`，个人偏好放到本机 `~/.codex/config.toml`。这样团队成员能共享项目规则和必要的配置，又能保留自己的使用习惯。
 
@@ -33,7 +33,7 @@ Codex 只会在你信任项目后加载项目级 `.codex/` 配置。它会从项
 
 当多个位置设置了同一个字段时，Codex 按下面的顺序取值，越靠前优先级越高：
 
-1. CLI 参数和 `--config` 临时覆盖。
+1. 专用 CLI 参数（如 `--model`、`--effort`、`--sandbox`、`--enable` 等；旧版 `-c` / `--config` 自 CLI `0.175.0` 起已弃用并仅限旧配置键）。
 2. 项目内的 `.codex/config.toml`，离当前工作目录最近的文件优先。
 3. 通过 `--profile <name>` 选择的 `~/.codex/<name>.config.toml`。
 4. 用户级 `~/.codex/config.toml`。
@@ -41,7 +41,7 @@ Codex 只会在你信任项目后加载项目级 `.codex/` 配置。它会从项
 6. 系统配置，例如 Unix 上的 `/etc/codex/config.toml`。
 7. Codex 内置默认值。
 
-项目级配置不能覆盖所有机器级字段。例如 provider、通知、遥测和 profile 选择等设置应留在用户级配置中。受管理设备还可能通过 `requirements.toml` 限制可选值，这类组织策略不是用户配置可以绕过的。
+项目级配置不能覆盖所有机器级字段。例如 provider、通知、遥测和 profile 选择等设置应留在用户级配置中。受管理设备还可能通过 `requirements.toml` 限制可选值（例如禁止自动更新 `features.daemon_updates = false`、禁用本地会话等），这类组织策略不是用户配置可以绕过的。
 
 ## `.env` 和 `config.toml` 不要混用
 
@@ -68,7 +68,7 @@ export NO_PROXY="localhost,127.0.0.1,::1,*.local"
 下面是一个学习用示例，实际字段请以官方 config reference 和当前 CLI 版本为准：
 
 ```toml
-model = "gpt-6.1-sol" # 如果当前账号或工作区不可用，请改成你可以使用的模型
+model = "gpt-6.2-sol" # 也可设为 "gpt-6.3-astra" / "gpt-6.1-terra"，或留空使用账号默认模型
 approval_policy = "on-request"
 sandbox_mode = "workspace-write"
 ```
@@ -76,8 +76,8 @@ sandbox_mode = "workspace-write"
 这个示例表达三件事：
 
 - Codex 可以在当前工作区内读写文件。
-- 当操作需要突破沙盒限制，或 Rules、MCP、Skill 要求审批时，Codex 会向你请求确认。
-- `model` 字段可以省略，Codex 会改用当前账号或工作区的默认模型。
+- 当操作需要突破沙盒限制，或 Rules、MCP、Skill 要求审批时，Codex 会按审批策略处理（CLI `0.180.0` 起符合条件的 `workspace-write` 会话默认启用自动审核，也可显式设为 `approvals_reviewer = "user"` 保留人工确认）。
+- `model` 字段可以省略，Codex 会改用当前账号或工作区的默认模型（符合条件的个人和企业新对话默认已切换至 GPT-6.3 Astra）。
 
 `approval_policy` 决定 Codex 何时暂停并请求确认，`sandbox_mode` 则决定命令可以访问哪些文件和网络资源。设置为 `on-request`，只是允许 Codex 在需要时发起确认，并不代表所有高风险命令都会弹窗，也不会改变沙盒的权限边界。
 
@@ -177,7 +177,7 @@ web_search = "cached" # 也可以使用 indexed、live 或 disabled
 
 `cached` 使用 OpenAI 维护的搜索索引，`live` 直接获取最新网页，`disabled` 则关闭 Web Search。命令行即使不能联网，也不代表 Web Search、MCP 或 apps 一定不可用，因为这些能力各有自己的权限和审批设置。
 
-### 开启或关闭可选功能
+### 开启或关闭可选功能与常用新选项
 
 可选或实验性功能通常配置在 `[features]` 下。例如：
 
@@ -187,6 +187,13 @@ apps = true
 hooks = true
 memories = false
 ```
+
+此外，近期版本新增了几项高频实用配置（以当前版本 config reference 为准）：
+
+- `model_context_window`：可将 `gpt-6.3-astra` 或 `gpt-6.2-sol` 的上下文窗口最高扩展至 `872000` tokens。
+- `model_provider = "gcp"`：启用内置的 Google Cloud Vertex AI provider（终端登录也默认提供 Vertex AI 与自定义网关引导）。
+- `tui.max_conversation_width`：在宽屏终端中限制对话区与输入框的最大显示宽度。
+- `tui.notification_method = "osc777"`：启用兼容终端的 OSC 777 通知。
 
 这些功能的名称、默认值和成熟度可能随版本变化，修改前应先查看最新的 config reference。如果只想临时启用某项功能，也可以运行：
 
