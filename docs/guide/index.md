@@ -6,12 +6,12 @@ description: "CodexGuide 学习路线，围绕说清楚、执行、验证、交�
 <SectionIntro section="guide" />
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-09-02。本文用于规划 CodexGuide 阅读顺序。Codex 的产品入口、能力边界和账号可用性，请以 [Codex 官方文档总览](https://developers.openai.com/codex/)、[Codex App 官方文档](https://developers.openai.com/codex/app)、[Codex CLI 官方文档](https://developers.openai.com/codex/cli) 与 [Codex Cloud 官方文档](https://developers.openai.com/codex/cloud) 为准。
+官方资料最后核对日期：2026-12-24。本文用于规划 CodexGuide 阅读顺序。Codex 的产品入口、能力边界和账号可用性，请以 [Codex 官方文档总览](https://learn.chatgpt.com/docs)、[Codex App 官方文档](https://learn.chatgpt.com/docs/app)、[Codex CLI 官方文档](https://learn.chatgpt.com/docs/codex/cli) 与 [Codex Cloud 官方文档](https://learn.chatgpt.com/docs/cloud) 为准。
 :::
 
 # 学习路线
 
-欢迎来到 CodexGuide。本网站提供给初学者完善的 Codex **快速上手**栏目，也提供了希望进一步了解 Codex 所需的**进阶教程**，以及非常使用的**实战案例**。
+欢迎来到 CodexGuide。本网站提供给初学者完善的 Codex **快速上手**栏目，也提供了希望进一步了解 Codex 所需的**进阶教程**，以及非常实用的**实战案例**。
 
 Codex 是 OpenAI 官方出品的智能体，能够读项目、写代码、运行命令、调用工具，也能帮你整理资料、生成内容。随着官方不断完善功能，这款产品正在越来越受人们的喜爱。并非局限于开发者，律师、会计、HR等各种职业都在探索如何使用 Codex 来改善工作流。现如今我们已经看到了非常可观的效率提升。
 
@@ -63,7 +63,7 @@ Codex 是 OpenAI 官方出品的智能体，能够读项目、写代码、运行
 
 ### **[实战案例](/recipes/)** 
 
-学了许多知识却无从下手？CodexGuide 提供了 17 个真实场景的示例，学习真实的 Codex 工作流经验分享：
+学了许多知识却无从下手？CodexGuide 提供了 18 个真实场景的示例，学习真实的 Codex 工作流经验分享：
 - 用 PPT Skill 生成演示文稿
 - 用 Draw.io MCP 绘制架构图
 - 用 Playwright MCP 操作浏览器
@@ -81,6 +81,7 @@ Codex 是 OpenAI 官方出品的智能体，能够读项目、写代码、运行
 - 用 Hatch Pet 生成桌面宠物
 - 用安卓手机远程操控 Codex
 - 用桌面宠物显示任务状态
+- 用 codex-profiles 分开个人与工作环境
 
 
 
