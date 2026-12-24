@@ -3,7 +3,7 @@ description: "Codex 费用与 Token 入门说明，解释 ChatGPT 计划额度�
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-10。本文参考 [OpenAI Token 说明](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-do-i-count-them)、[Codex 定价](https://learn.chatgpt.com/docs/pricing)、[OpenAI API Pricing](https://developers.openai.com/api/docs/pricing)、[Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching) 与 [Compaction](https://developers.openai.com/api/docs/guides/compaction)。价格、额度和可用模型会变化，真正下单或部署前请回到官方页面核对。
+官方资料最后核对日期：2026-12-24。本文参考 [OpenAI Token 说明](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-do-i-count-them)、[Codex 定价](https://learn.chatgpt.com/docs/pricing)、[Codex 模型说明](https://learn.chatgpt.com/docs/models)、[OpenAI API Pricing](https://developers.openai.com/api/docs/pricing)、[Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching) 与 [Compaction](https://developers.openai.com/api/docs/guides/compaction)。价格、额度和可用模型会变化，真正下单或部署前请回到官方页面核对。
 :::
 
 # 理解费用与上下文
@@ -16,9 +16,11 @@ ChatGPT 中的 Codex 任务、Codex App 的使用额度、OpenAI API 的 token �
 1. ChatGPT / Codex 产品侧看计划额度和 credits。
 2. API 侧看 token。
 
-其中，ChatGPT Work 与 Codex 共享同一套使用额度、credits 和使用限制；Codex 的本地消息与云端任务也会共同消耗计划额度。
+随着 ChatGPT 将 Chat 与 Work 合并，在 Plus、Pro 和 Business 套餐中，**ChatGPT 与 Codex 共享同一套使用额度、credits 和使用限制**（ChatGPT 中的 Instant 文本回复不计入该额度，但自动切换至更高推理或生成图片会计入）；Codex 的本地消息与云端任务也会共同消耗计划额度。
 
-具体额度会随计划、模型和任务复杂度变化，请以 [官方定价说明](https://learn.chatgpt.com/docs/pricing) 和使用情况面板为准。
+在模型选择上，当前主力模型为 **GPT-6.3 Astra**（默认上下文 272k，适合复杂端到端任务，支持长时间自主运行的 `Persistent mode`）、**GPT-6.2 Sol**（默认上下文 500k，适合日常编码与多步工作流，同套餐下比 GPT-6.1 Sol 可完成更多任务）、**GPT-6.1 Terra** 与 **GPT-6 Luna**；早期 `GPT-5.6 Sol / Terra` 已从模型选择器移除并自动迁移。需要更大上下文时，可在 `config.toml` 中通过 `model_context_window` 将 GPT-6.3 Astra 或 GPT-6.2 Sol 最高扩展至 872k tokens。
+
+具体额度会随计划、模型、推理强度（含 `Ultra` 与 `Persistent mode`）和任务复杂度变化，请以 [官方定价说明](https://learn.chatgpt.com/docs/pricing) 和 `Settings > Usage` 使用情况面板为准。
 
 API token 价格与这些订阅额度分开计算，不能用 API 单价估算计划内可完成的任务数量。
 
@@ -115,7 +117,7 @@ GPT-5.6 及更新模型还支持显式缓存断点。用户通常不需要手动
 1. 减少 MCP 的使用。MCP 加载的上下文量很大。现如今更推荐通过 CLI + Skills 的方式替代。
 2. 简化你的 `AGENTS.md`。只保留必要信息，减少“认真分析”“充分思考”这类不能改变模型行为的模糊语句，改为给出明确的工作流程、完成指标和边界。
 3. 精简 Skills。你可能有囤积 Skills 的习惯。虽然它们加载的上下文很少，但仍可能误导模型、降低工作效率。只保留真正会用到的 Skills。
-4. 必要时刻使用 SubAgent。SubAgent 会提高Token的消耗。可以询问AI当前任务是否复杂到需要启用这一功能。
+4. 按需使用 SubAgent、`Ultra` 与 `Persistent mode`。多子代理并行或让 GPT-6.3 Astra 在 `Persistent mode` 下持续数小时自主试错，都会显著放大 Token 与额度消耗；日常任务先用常规推理档位，确有必要再开启。
 5. 保持上述这些会影响上下文的工具的稳定。即尽可能少地修改它们，确保这些频繁加入上下文的内容能够被服务端命中缓存，从而提高缓存命中率，减少开支。
 
 ---

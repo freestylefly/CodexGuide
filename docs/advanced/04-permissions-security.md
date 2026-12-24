@@ -3,7 +3,7 @@ description: "Codex 权限管理指南，说明权限档案、文件访问、命
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-10。本文参考 [Permissions](https://learn.chatgpt.com/docs/permissions)、[Sandboxing](https://learn.chatgpt.com/docs/sandboxing)、[Auto-review](https://learn.chatgpt.com/docs/auto-review)、[Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)、[Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) 与 [Settings](https://learn.chatgpt.com/docs/reference/settings)。不同版本、客户端及组织策略下的界面名称和可用选项可能不同，请以当前客户端为准。
+官方资料最后核对日期：2026-12-24。本文参考 [Permissions](https://learn.chatgpt.com/docs/permissions)、[Sandboxing](https://learn.chatgpt.com/docs/sandboxing)、[Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review)、[Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)、[Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) 与 [Settings](https://learn.chatgpt.com/docs/reference/settings)。不同版本、客户端及组织策略下的界面名称和可用选项可能不同，请以当前客户端为准。
 :::
 
 # 权限管理
@@ -19,7 +19,7 @@ description: "Codex 权限管理指南，说明权限档案、文件访问、命
 
 ## 权限选择器
 
-在 CLI 中输入 `/permissions` 可以打开权限选择器；IDE 扩展通常在输入框下方提供权限控件。根据客户端版本、配置和组织策略，菜单可能包含：
+在 CLI 中输入 `/permissions` 可以打开权限选择器（也支持直接带参数设置权限）；IDE 扩展通常在输入框下方提供权限控件。根据客户端版本、配置和组织策略，菜单可能包含：
 
 1. `Ask for approval`（请求批准）
 2. `Approve for me`（替我审批）
@@ -60,7 +60,7 @@ Codex 还会根据项目情况推荐合适的权限。打开受 Git 管理的项
 
 ### 替我审批
 
-`Approve for me` 可以理解为“让 Codex 替你审批”。它的文件和网络权限与“请求批准”模式相同，区别在于：遇到需要审批的操作时，Codex 会先交给自动审核代理判断，而不是每次都弹窗询问你。
+`Approve for me` 可以理解为“让 Codex 替你审批”。它的文件和网络权限与“请求批准”模式相同，区别在于：遇到需要审批的操作时，Codex 会先交给自动审核代理判断，而不是每次都弹窗询问你。自 Codex CLI `0.180.0` 起，符合条件的 `workspace-write` 会话已默认使用自动审核，但仍尊重显式设置的 `approvals_reviewer = "user"` 与托管策略；`config.toml` 也支持为单个已连接 app 工具单独指定审批人。
 
 在传统沙盒配置中，对应的设置是：
 
@@ -72,7 +72,7 @@ approvals_reviewer = "auto_review"
 
 自动审核不会给 Codex 增加额外权限。工作区内原本允许的操作会照常执行；只有原本需要你确认的操作，才会交给自动审核代理，例如访问受限网络、申请更高的沙盒权限，或者调用需要审批的 App 和 MCP 工具。
 
-审核时，Codex 会重点检查是否存在泄露数据、读取凭据、削弱安全设置或破坏文件等风险。风险较低的操作可以自动通过；风险过高或明确违反规则的操作会被拒绝。如果自动审核失败或超时，这次操作也不会执行。
+审核时，Codex 会重点检查是否存在泄露数据、读取凭据、削弱安全设置或破坏文件等风险。风险较低的操作可以自动通过；风险过高或明确违反规则的操作会被拒绝。如果自动审核失败或超时，这次操作也不会执行；在桌面端因连续拒绝中止本轮时，界面会显示最后被拦截的动作和原因。
 
 ![Codex App 自动审核拒绝高风险操作示例](https://cdn.canghecode.com/codexguide/docs/images/codex-app-auto-review-rejection-watermarked-small.png)
 
@@ -118,8 +118,8 @@ approval_policy = "never"
 | `sandbox_mode = "danger-full-access"` | 移除本地文件系统和网络沙盒限制 | 完全访问权限，风险最高 |
 | `approval_policy = "on-request"` | 越过沙盒边界或触发审批条件时请求确认 | 默认权限常用的审批方式 |
 | `approval_policy = "never"` | 不显示审批请求，但不会自动扩大当前沙盒权限 | 常与完全访问权限组合使用 |
-| `approvals_reviewer = "user"` | 将审批请求交给用户 | 默认权限 |
-| `approvals_reviewer = "auto_review"` | 将符合条件的审批请求交给自动审核代理 | 自动审核 / 替我审批 |
+| `approvals_reviewer = "user"` | 将审批请求交给用户 | 手动逐项确认 |
+| `approvals_reviewer = "auto_review"` | 将符合条件的审批请求交给自动审核代理 | 自动审核 / 替我审批（CLI `0.180.0` 起在符合条件的 `workspace-write` 会话中默认启用） |
 | `sandbox_workspace_write.writable_roots` | 给 `workspace-write` 增加可写目录 | 需要跨目录工作时优先考虑 |
 | `sandbox_workspace_write.network_access` | 允许 `workspace-write` 沙盒中的命令访问网络 | 为本地命令开放网络访问 |
 

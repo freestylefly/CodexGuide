@@ -3,14 +3,14 @@ description: "Codex Cloud 使用指南，说明新版云端环境、旧版 Cloud
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。本文参考 [Codex Cloud](https://learn.chatgpt.com/docs/cloud)、[Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)、[Codex environments](https://learn.chatgpt.com/docs/environments/modes) 与 [Codex Cloud (Legacy)](https://learn.chatgpt.com/docs/environments/cloud-environment)。云端环境、仓库连接、任务权限和可用计划请以官方页面为准。
+官方资料最后核对日期：2026-12-24。本文参考 [Codex Cloud](https://learn.chatgpt.com/docs/cloud)、[Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)、[Codex environments](https://learn.chatgpt.com/docs/environments/modes) 与 [Codex Cloud (Legacy)](https://learn.chatgpt.com/docs/environments/cloud-environment)。云端环境、仓库连接、任务权限和可用计划请以官方页面为准。
 :::
 
 # 使用 Codex Cloud
 
 Codex Cloud 是 Codex 的云端运行模式。任务会在远程环境中执行，即使电脑休眠也可以继续工作，不会占用本地开发环境。
 
-你可以从 ChatGPT 网页端、移动端或桌面 App 发起和继续 Cloud 任务，也可以通过 Codex CLI 提交任务、查看最近的任务和状态。它不再只是一个“浏览器里连接 GitHub 仓库”的独立页面。
+你可以从 ChatGPT 网页端、移动端或桌面 App 发起和继续 Cloud 任务，也可以通过 Codex CLI 直接使用 `codex --cloud` / `codex resume --cloud` 启动或恢复云端对话，或用 `codex exec --cloud --env <ENV_ID>` 在脚本中运行云端任务（旧版 `codex cloud` 与 `codex apply` 命令已于 CLI `0.175.0` 移除）。它不再只是一个“浏览器里连接 GitHub 仓库”的独立页面。
 
 ::: tip
 CLI 的使用方式见 [CLI 安装与登录](./10-cli-installation.md)，IDE 插件见 [在 VS Code 中使用 Codex](./13-ide-vscode.md)，桌面 App 的使用见 [Codex 桌面 App 下载与安装](./02-app-installation.md)。
@@ -26,7 +26,7 @@ CLI 的使用方式见 [CLI 安装与登录](./10-cli-installation.md)，IDE 插
 
 它们目前都可以使用，但用途不同：
 
-- **Codex 云端**：这是目前主要使用的新版功能。你可以在这里创建和管理云端环境，然后通过网页端、移动端或桌面 App 让 Codex 在云端处理任务。每个任务都会在独立的工作区中运行，不会影响其他任务。
+- **Codex 云端**：这是目前主要使用的新版功能。你可以在这里创建和管理云端环境，然后通过网页端、移动端、桌面 App 或 CLI（`codex --cloud` / `codex exec --cloud`）让 Codex 在云端处理任务。每个任务都会在独立的工作区中运行，不会影响其他任务。
 - **Codex 云端（旧版）**：主要用于代码审查，以及 Linear 和 GitHub 集成。OpenAI 已计划在未来停止旧版服务，但目前还没有公布具体时间。
 
 ![image.png](https://cdn.canghecode.com/yanyan/20261012174427401.png)
@@ -40,7 +40,7 @@ CLI 的使用方式见 [CLI 安装与登录](./10-cli-installation.md)，IDE 插
 - 较长的任务，不想占用本地资源
 - 多个任务并行推进，并让每个任务保持独立状态
 - 让 Codex 在远程环境中分析仓库、修改代码并提出 PR
-- 需要在网页、手机或桌面 App 之间继续同一个任务
+- 需要在网页、手机、桌面 App 或 CLI 之间继续同一个任务
 - 多个任务需要复用同一套依赖、工具和服务配置
 
 ---
@@ -59,7 +59,7 @@ CLI 的使用方式见 [CLI 安装与登录](./10-cli-installation.md)，IDE 插
 ![image.png](https://cdn.canghecode.com/yanyan/20261012174921105.png)
 
 
-如果使用手机，打开 Codex 后也可以选择已有的云端环境。不过，手机端目前不能创建新环境。如果还没有可用的环境，需要先在网页端或桌面 App 中创建。
+如果使用手机，打开 Codex 后可以选择或搜索已有的云端环境；自 iOS `1.2026.328` 起，在可用环境下也支持直接在移动端创建和编辑 Codex Cloud 环境。如果当前客户端尚未开放移动端创建入口，可以先在网页端或桌面 App 中完成创建。
 
 ### 第 2 步：创建或选择 Cloud environment
 

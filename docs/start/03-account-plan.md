@@ -3,30 +3,30 @@ description: "ChatGPT Plus 与 Pro 订阅指南，整理 Codex 可用性、账�
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。定价与套餐以 [ChatGPT 定价页](https://chatgpt.com/pricing/) 和 [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) 为准。
+官方资料最后核对日期：2026-12-24。定价与套餐以 [ChatGPT 定价页](https://chatgpt.com/pricing/)、[Codex Pricing 官方文档](https://learn.chatgpt.com/docs/pricing) 和 [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) 为准。
 :::
 
 # 订阅 ChatGPT Plus / Pro
 
 ## 为什么需要订阅
 
-目前，ChatGPT Free、Go、Plus、Pro、Business、Edu 和 Enterprise 套餐都可以使用 Codex，但可用功能和使用额度有所不同。
+目前，ChatGPT Free、Go、Plus、Pro、Business、Edu 和 Enterprise 套餐都可以使用 Codex，但可用功能、可选模型和使用额度有所不同。
 
-Free 和 Go 适合体验轻量的本地编码任务，不支持 Codex Cloud；如果需要运行云端任务，或者希望获得更高的使用额度，可以选择 Plus 或更高等级的套餐。
+Free 和 Go 适合在桌面 App 中体验轻量的本地编码任务（支持 `GPT-6 Luna` Standard 速度，视灰度范围），不支持 Codex Cloud；如果需要运行云端任务、使用 `GPT-6.3 Astra` / `GPT-6.2 Sol` 等主力模型，或希望获得更高的使用额度，可以选择 Plus 或更高等级的套餐。
 
 | 套餐 | 月费（美元） | Codex 可用情况 |
 | --- | --- | --- |
-| Free | 免费 | 适合体验快速、轻量的本地编码任务，不支持 Codex Cloud |
-| Go | $8 | 适合轻量编码任务，不支持 Codex Cloud |
-| Plus | $20 | 提供更多 Codex 使用额度，并支持 Web、CLI、IDE、iOS 及云端集成 |
-| Pro | $100 / $200 / $500 | 在 Plus 的基础上提供三档更高额度，其中 $500 档支持 Ultrafast mode |
-| Business | 年付 $20/用户/月；月付 $25/用户/月 | 至少 2 人起订，适合需要团队工作区和管理功能的组织 |
-| Enterprise / Edu | 联系销售团队 | 面向企业和教育机构，提供更完善的安全、权限、审计及数据控制能力 |
+| Free | 免费 | 支持桌面 App 轻量本地编码（`GPT-6 Luna` Standard 速度，视灰度范围），不支持 Codex Cloud |
+| Go | $8 | 适合轻量本地编码任务（`GPT-6 Luna` Standard 速度，视灰度范围），不支持 Codex Cloud |
+| Plus | $20 | 支持 Web、CLI、IDE、iOS 及云端集成；可用 `GPT-6.3 Astra`、`GPT-6.2 Sol`、`GPT-6 Luna` 等模型，并支持按需购买 ChatGPT credits 扩容 |
+| Pro | $100 / $200 / $500 | 在 Plus 基础上提供三档更高额度，当前不设 5 小时限额；其中 `$200` 档支持 `GPT-6.2 Sol` 的 Ultrafast 模式，`$500` 档支持 `GPT-6.2 Sol` / `GPT-6.2 Astra` 等模型的 Ultrafast 模式 |
+| Business | 年付 $20/用户/月；月付 $25/用户/月 | 至少 2 人起订，提供更大云端虚拟机、团队工作区管理、SAML SSO 与 MFA，默认不将业务数据用于训练 |
+| Enterprise / Edu | 联系销售团队 | 面向企业和教育机构，提供优先处理、SCIM、RBAC、Compliance API 审计、数据驻留与管理员策略控制 |
 
-对于个人开发者，建议先从 **Plus（$20/月）** 开始。它已经包含 Codex Cloud 和常用的云端集成功能，可以满足日常开发需求。如果后续额度不够，再根据实际使用情况升级到 Pro。
+对于个人开发者，建议先从 **Plus（$20/月）** 开始。它已经包含 Codex Cloud、主力编码模型和常用的云端集成功能，可以满足日常开发需求。如果后续额度不够，再根据实际使用情况按需补充 credits 或升级到 Pro。
 
 ::: tip 关于共享额度
-ChatGPT Work 与 Codex 共享使用额度。在 Plus 和 Pro 套餐中，符合条件的 ChatGPT Work、Codex、Word、Excel 和 PowerPoint 等功能可能共用同一份 agentic usage allowance。使用其中一项功能，可能会减少其他功能的可用额度，具体使用情况请以账户中的 Usage 页面为准。
+自 2026 年 12 月 Chat 与 Work 合并起，在 Plus、Pro 和 Business 套餐中，**ChatGPT 与 Codex 共享同一份使用额度**（agentic usage allowance）。ChatGPT 中的 Instant 文本回复不计入该额度，但如果系统自动切换至更高推理或生成图片，对应步骤会计入额度。使用其中一项功能可能会影响其他功能的剩余额度，具体请以 `Settings > Usage` 页面显示的余量与重置时间为准。
 :::
 
 
@@ -379,7 +379,7 @@ Plus 按 token 计费（2026 年 4 月起），日常开发任务普通使用量
 
 **Q：Plus 和 Pro 区别大吗？**
 
-Pro 的 Codex 使用额度是 Plus 的 5 倍，适合重度用户或需要大量并行任务的场景。普通开发者先从 Plus 开始，不够用再升级。
+Pro 目前分为 `$100`、`$200`、`$500` 三档，相比 Plus 提供显著更高的共享额度，且当前不设 5 小时周期限额；其中 `$200` 档可使用 `GPT-6.2 Sol` 的 Ultrafast 模式，`$500` 档可将 Ultrafast 用于 `GPT-6.2 Sol` / `GPT-6.2 Astra` 等模型。普通开发者建议先从 Plus 起步，不够用再按需买 credits 或升级 Pro。
 
 **Q：可以用现有手机而不买二手设备吗？**
 
