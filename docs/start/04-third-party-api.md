@@ -3,12 +3,16 @@ description: "Codex 连接第三方 API 的入门说明，比较手动配置、C
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-09-02。本文参考 [OpenAI Codex 配置参考资料](https://developers.openai.com/codex/config-reference)。社区工具资料最后核对日期：2026-09-02，参考 [Codex++](https://github.com/BigPizzaV3/CodexPlusPlus)、[CCX](https://github.com/BenedictKing/ccx) 与 [CC Switch](https://github.com/farion1231/cc-switch)。
+官方资料最后核对日期：2026-12-24。本文参考 [OpenAI Codex 配置参考资料](https://learn.chatgpt.com/docs/config-file/config-reference)、[Amazon Bedrock](https://learn.chatgpt.com/docs/enterprise/advanced-deployment/amazon-bedrock) 与 [Google Cloud](https://learn.chatgpt.com/docs/enterprise/advanced-deployment/google-cloud)。社区工具资料最后核对日期：2026-09-02，参考 [Codex++](https://github.com/BigPizzaV3/CodexPlusPlus)、[CCX](https://github.com/BenedictKing/ccx) 与 [CC Switch](https://github.com/farion1231/cc-switch)。
 :::
 
 # 连接第三方 API
 
 Codex 默认最稳妥的使用方式，是通过官方 ChatGPT / OpenAI 账号登录，并使用官方支持的模型与服务。连接第三方 API 属于进阶配置，适合已经理解 `config.toml`、API Key、Base URL、模型名和代理网关含义的用户。如果你希望更方便地接入和切换不同模型，也可以通过 [packyapi](https://www.packyapi.ai/register?aff=CV0c) 这类 API 聚合平台进行统一配置。
+
+::: tip 官方已内置云端 Provider 与自定义网关引导
+如果你要接入的是 **Amazon Bedrock**、**Google Cloud Vertex AI**（`model_provider = "gcp"`）或兼容 Responses API 的**自定义 HTTPS 网关**，新版 Codex CLI（`0.165.0`–`0.174.0` 起）已在登录界面的 **Sign in another way** 中默认提供引导配置，并支持在终端的 `Sessions → Model providers` 中增改/切换默认 provider、通过设备码登录兼容网关以及从网关 `/models` 接口自动填充模型选择器，无需依赖第三方注入工具。
+:::
 
 ::: warning 第三方 API 风险
 本文只整理接入思路，文中提到的第三方平台仅作接入示例，不代表对服务质量、安全性或合规性的背书。第三方 API 可能涉及账号安全、API Key 泄露、账单超额、服务稳定性、日志留存、数据跨境、模型能力降级和合规风险。请只使用你信任、能承担责任的服务，并避免把密钥写进截图、仓库和公开文档。
@@ -19,7 +23,7 @@ Codex 默认最稳妥的使用方式，是通过官方 ChatGPT / OpenAI 账号�
 
 | 方案 | 适合谁 | 优点 | 需要注意 |
 | --- | --- | --- | --- |
-| 手动配置 | 想理解 Codex 底层配置的人 | 透明、可控、方便排障 | 要自己维护 `config.toml`，字段写错就不生效 |
+| 手动配置 / 官方网关引导 | 想理解底层配置，或接入 Bedrock / Vertex AI / 兼容网关的人 | 透明、可控、方便排障；新版 CLI 已支持终端内引导配置 | 手动维护 `config.toml` 时字段写错就不生效 |
 | Codex++ | 主要使用桌面 App，希望图形化管理中转注入的人 | 有管理界面，能把配置写成 `CodexPlusPlus` provider | 是第三方 launcher / 注入工具，Codex 更新后可能需要跟进适配 |
 | CCX + CC Switch | 有多个供应商、需要协议转换和统一切换的人 | CCX 负责网关与路由，CC Switch 负责供应商配置管理 | 组件更多，需要理解本地服务、端口、密钥和代理链路 |
 
@@ -55,18 +59,15 @@ cp ~/.codex/auth.json ~/.codex/auth.json.backup
 
 不要同时混着改太多东西。第一次配置时，先只新增一个 provider，确认能跑通后再整理多套 profile。
 
-### ChatGPT 登录态示例
+### 手动配置示例（自定义 Provider + 环境变量启动）
 
->也就是你的 Codex 先要登录到 ChatGPT 先。
+**第一步，手动修改配置文件：**
 
-**第一步，手动修改文件配置文件：**
-
-在~/.codex/config.toml 文件下添加如下配置。
-
-下面只展示示例，字段和值要按你实际服务填写：
+在 `~/.codex/config.toml` 文件下添加如下配置。下面只展示示例，字段和模型名请按你实际服务的支持列表填写：
 
 ```toml
-model = "gpt-5-codex" #这里填你想要的模型
+model = "gpt-6.2-sol" # 这里填你上游服务支持的模型名，例如 gpt-6.2-sol / gpt-6.3-astra
+model_provider = "example"
 model_reasoning_effort = "high"
 disable_response_storage = true
 preferred_auth_method = "apikey"
@@ -76,7 +77,7 @@ preferred_auth_method = "apikey"
 name = "example" # 填你的模型提供商名字或者中转站名字，这里以示例服务商为例
 base_url = "https://api.example.com/v1" # 填你的模型提供商的请求 URL
 wire_api = "responses" # 这里不要变
-env_key = "OPENAI_API_KEY" # 这里将会通过环境变量的方式注入并启动Codex APP
+env_key = "OPENAI_API_KEY" # 这里将会通过环境变量的方式注入并启动 Codex APP
 requires_openai_auth = false
 ```
 
@@ -85,7 +86,7 @@ requires_openai_auth = false
 - `model_provider` 要和 `[model_providers.xxx]` 里的 `xxx` 完全一致。
 - `base_url` 通常写到 `/v1`，不要把 `/v1/responses` 整段写进去。
 - `wire_api = "responses"` 表示 Codex 以 Responses API 的请求形态访问。
-- `requires_openai_auth = true` 表示使用已有 OpenAI / ChatGPT 登录态。
+- `requires_openai_auth = false` 表示使用自定义的 `env_key` 鉴权；如果走兼容 OpenAI / ChatGPT 登录态的入口，则设为 `true`。
 
 ![](https://cdn.canghecode.com/blog/20260529170535.png)
 
@@ -93,7 +94,7 @@ requires_openai_auth = false
 **第二步，打开终端输入环境变量**
 
 
-```toml
+```bash
 export OPENAI_API_KEY="这里填你的key"
 ```
 
@@ -101,11 +102,11 @@ export OPENAI_API_KEY="这里填你的key"
 
 **第三步，终端中启动 Codex APP**
 
-这里如果是 mac，你要用终端启动，不然可能读不到模型。要特别注意，在启动前要先彻底关闭 Codex APP
+这里如果是 mac，你要用终端启动，不然可能读不到模型（也可以将必要环境变量写入 `~/.codex/.env`）。要特别注意，在启动前要先彻底关闭 Codex APP。
 
 终端输入以下命令启动：
 
-```toml
+```bash
 open -a Codex
 ```
 
@@ -128,7 +129,7 @@ export OPENAI_API_KEY="sk-your-api-key"
 对应配置示例：
 
 ```toml
-model = "gpt-5.1-codex-max"
+model = "gpt-6.3-astra"
 model_provider = "my-api-provider"
 
 [model_providers.my-api-provider]
