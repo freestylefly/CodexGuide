@@ -3,7 +3,7 @@ description: "Codex Memories 使用指南，介绍本地记忆的作用、开启
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-13。本文依据 [OpenAI Memories](https://learn.chatgpt.com/docs/customization/memories)、[Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) 与 [Computer History](https://learn.chatgpt.com/docs/customization/computer-history) 整理。Memories 的入口、配置项和可用范围可能继续变化，请以官方页面和当前客户端为准。
+官方资料最后核对日期：2026-12-24。本文依据 [OpenAI Memories](https://learn.chatgpt.com/docs/customization/memories)、[Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) 与 [Computer History](https://learn.chatgpt.com/docs/customization/computer-history) 整理。Memories 的入口、配置项和可用范围可能继续变化，请以官方页面和当前客户端为准。
 :::
 
 # Codex Memories：让 Codex 记住以前的工作
@@ -14,7 +14,7 @@ Memories 可以减少这种重复说明。开启后，Codex 会从以前的聊�
 
 例如，你多次要求 Codex 使用简短、自然的中文，它可能会把这个习惯记下来。以后开始新的写作任务时，Codex 就可以参考这条记忆，不需要你每次重新说明。
 
-你可以把聊天记录理解成一场会议的完整录像，而 Memories 就像会后整理出的重点笔记。开始新任务时，Codex 不会重新查看所有聊天，而是在需要时参考这些笔记。q
+你可以把聊天记录理解成一场会议的完整录像，而 Memories 就像会后整理出的重点笔记。开始新任务时，Codex 不会重新查看所有聊天，而是在需要时参考这些笔记。
 
 ::: warning
 Memories 只能帮助 Codex 回忆以前的工作，不能保证每次都会使用。必须遵守的项目规则，例如测试命令、代码规范和禁止修改的文件，仍然要写进 `AGENTS.md` 或正式的项目文档。
@@ -69,7 +69,7 @@ Codex 会把配置、会话和 Memories 等本地数据保存在一个叫作 `CO
 
 例如，桌面 App、CLI 和 IDE 扩展都连接到同一台电脑，并且使用同一个 `CODEX_HOME`，它们通常可以读取同一套 Memories。如果它们运行在不同电脑，或者 Windows 与 WSL2 分别使用自己的目录，保存的记忆就不会自动同步。
 
-这里还要注意，ChatGPT 网页版中的 Memory 和本地 Codex Memories 是两套不同的功能。ChatGPT 网页版以及 ChatGPT Work 使用账号或工作区提供的记忆设置，不会直接读取电脑中 Codex 的本地记忆文件。
+这里还要注意，ChatGPT 网页版中的 Memory 和本地 Codex Memories 是两套不同的功能。ChatGPT 网页版使用账号或工作区提供的记忆设置，不会直接读取电脑中 Codex 的本地记忆文件。
 
 ---
 
@@ -129,7 +129,7 @@ memories = true
 
 可以把它们理解成两个独立的开关。第一个开关控制“能不能看以前的记忆”，第二个开关控制“要不要记住这次聊天”。你可以只打开其中一个，也可以同时打开或关闭。
 
-例如，你正在使用一份临时的客户资料，希望 Codex 继续按照以前的写作习惯工作，但不希望客户资料被整理进记忆。这时，可以允许当前聊天读取以前的 Memories，同时关闭“根据当前聊天生成新记忆”的选项。
+例如，你正在使用一份临时的客户资料，希望 Codex 继续按照以前的写作习惯工作，但不希望客户资料被整理进记忆。这时，可以允许当前聊天读取以前的 Memories，同时关闭“根据当前聊天生成新记忆”的选项。在非交互的本地 `codex exec` 中（CLI `0.180.0` 起），也支持按单次调用控制是否读取记忆。
 
 ::: tip
 桌面 App 中的 Memories 开关管理的是这台电脑，而 `/memories` 管理的只是当前聊天。修改 `/memories` 中的选项，不会影响其他聊天，也不会改变桌面 App 中的总开关。
@@ -159,13 +159,20 @@ Memories 只会提取聊天中可能在以后用到的信息，不会像录音�
 
 ## 记忆文件保存在哪里
 
-Codex 会把 Memories 保存在电脑本地的 `CODEX_HOME` 中。如果没有修改过保存位置，记忆文件通常位于：
+Codex 会把 Memories 保存在电脑本地的 `CODEX_HOME` 中（默认 `~/.codex`）。随着 **Memory v2** 推进，新旧存储目录并存：
 
 ```text
-~/.codex/memories/
+~/.codex/memories/      # 已有旧目录（v1）
+~/.codex/memories_v2/   # 新建 profile / 全新 CODEX_HOME 默认使用（v2）
 ```
 
-这个文件夹中可能保存以下内容：
+具体行为如下：
+
+- 在全新 `CODEX_HOME` 或新建 profile 中启用 Memories 时，CLI 默认使用 `$CODEX_HOME/memories_v2/`（并支持将外部 agent 的记忆导入其中）；如果 `$CODEX_HOME/memories/` 已存在，CLI 默认沿用旧目录。
+- 在桌面 App 迁移期间，开启记忆的新本地聊天可能从 `memories/` 读取并同时写入两个目录，排查或备份时建议两个目录一起检查。
+- 如需显式控制存储版本，可在配置中设置 `memories.version`；未指定版本时，设置 `memories.dual_write = false` 可让新 profile 保持在 v1。
+
+这些目录中可能保存以下内容：
 
 - 记忆摘要
 - 长期保留的信息
@@ -174,7 +181,7 @@ Codex 会把 Memories 保存在电脑本地的 `CODEX_HOME` 中。如果没有�
 
 这些文件由 Codex 自动创建和维护。你可以打开它们查看内容，但不建议通过直接修改文件来管理 Memories。平时如果想开启、关闭或调整记忆功能，应优先使用 App 中的设置或 `/memories` 命令。
 
-记忆中可能包含项目背景、工作习惯或其他不适合公开的信息。因此，在分享整个 `.codex` 文件夹之前，记得先检查其中的 Memories，避免意外泄露敏感内容。
+记忆中可能包含项目背景、工作习惯或其他不适合公开的信息。因此，在分享整个 `.codex` 文件夹之前，记得先检查其中的 `memories` 和 `memories_v2` 文件夹，避免意外泄露敏感内容。
 
 此外，Windows 原生环境和 WSL2 通常使用不同的 `CODEX_HOME`，因此两边会各自保存一套 Memories，默认不会自动同步。相关区别见 [macOS、Windows、Linux 与 WSL 使用区别](../start/15-platforms.md#为什么-windows-和-wsl-的配置没有同步)。
 
@@ -188,6 +195,7 @@ Codex 会把 Memories 保存在电脑本地的 `CODEX_HOME` 中。如果没有�
 
 ```text
 ~/.codex/memories/
+~/.codex/memories_v2/
 ```
 
 查看时，建议重点检查以下几类内容：
@@ -244,6 +252,8 @@ disable_on_external_context = true
 | --- | --- |
 | `memories.generate_memories` | 控制新的聊天能否用来生成记忆 |
 | `memories.use_memories` | 控制新的聊天能否读取已有记忆 |
+| `memories.version` | 显式选择本地记忆存储版本（v1 或 v2） |
+| `memories.dual_write` | 未显式指定版本时，设为 `false` 可让新 profile 保持在 v1 |
 | `memories.disable_on_external_context` | 使用 MCP、Web Search 等外部内容后，不生成新记忆 |
 | `memories.min_rate_limit_remaining_percent` | 额度低于指定比例时，暂停后台记忆生成 |
 | `memories.extract_model` | 指定从单次聊天中提取记忆时使用的模型 |

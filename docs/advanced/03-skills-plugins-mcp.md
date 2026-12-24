@@ -3,7 +3,7 @@ description: "Codex Skills 和 Plugins 入门说明，介绍技能、插件、MC
 ---
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-10。本文参考 [Agent Skills 标准](https://agentskills.io/)、[Codex Skills](https://developers.openai.com/codex/skills)、[Codex Plugins](https://developers.openai.com/codex/plugins) 与 [Package your plugin](https://developers.openai.com/plugins/build/plugins)。如果你的界面与本文截图不完全一致，请优先以当前客户端和工作区可用功能为准。
+官方资料最后核对日期：2026-12-24。本文参考 [Agent Skills 标准](https://agentskills.io/)、[Skills & Plugins](https://learn.chatgpt.com/docs/skills-and-plugins)、[Build skills](https://learn.chatgpt.com/docs/build-skills)、[MCP](https://learn.chatgpt.com/docs/mcp) 与 [Package your plugin](https://developers.openai.com/plugins/build/plugins)。如果你的界面与本文截图不完全一致，请优先以当前客户端和工作区可用功能为准。
 :::
 
 # Skills 和 Plugins
@@ -130,7 +130,7 @@ Agent Skills 标准还定义了这些可选字段：
 
 这样做的好处是，你可以安装很多 Skills，却不会让每个 Skill 的完整说明一开始就占满上下文预算。
 
-Codex 启用 Skill 的方式有两种：显式调用（在提示词里写 `$skill-name`，或使用 `/skills` 打开 Skills 列表）和隐式匹配（任务描述与某个 Skill 的 `description` 匹配时，Codex 自动选择）。
+Codex 启用 Skill 的方式有两种：显式调用（在提示词里写 `$skill-name`，或使用 `/skills` 打开 Skills 列表；在 Cloud 对话中同样支持输入 `$` 选择上传技能、内置 ChatGPT 技能或已安装插件中的技能）和隐式匹配（任务描述与某个 Skill 的 `description` 匹配时，Codex 自动选择）。
 
 ![codex-skills-slash-command-list](https://cdn.canghecode.com/codexguide/docs/images/codex-skills-slash-command-list.png)
 
@@ -200,7 +200,7 @@ enabled = false
 
 ## 创建 Skill
 
-如果你想让 Codex 带着你创建或更新 Skill，可以调用内置的 `$skill-creator`。在 ChatGPT Work 中，对应的调用方式是 `@skill-creator`。它会围绕你的需求规划 Skill 的结构和内容。
+如果你想让 Codex 带着你创建或更新 Skill，可以调用内置的 `$skill-creator`；在 ChatGPT 对话中，对应的调用方式是 `@skill-creator`。它也可以与桌面端的 Record & Replay 配合，把演示过的流程沉淀成可复用 Skill。
 
 它通常提醒三个核心原则：
 
@@ -214,19 +214,19 @@ enabled = false
 
 ## 什么是 Plugin
 
-`Plugin` 更像一种打包和分发机制，把可复用工作流、应用集成、MCP 服务配置等能力组合起来，方便在项目或团队中统一安装和使用。
+`Plugin` 更像一种打包和分发机制，把可复用工作流、应用集成、MCP 服务配置等能力组合起来，方便在项目或团队中统一安装和使用。ChatGPT 与 Codex 现共享同一套插件目录；在 Cloud 对话中，也可以直接用 `/plugins` 搜索已安装的 ChatGPT 插件并通过自动补全提及。
 
 一个 Plugin 可以包含：
 
 - Skills：可复用的任务流程。
 - Apps：连接 GitHub、Slack、Google Drive 这类外部应用。
 - MCP servers：给 Codex 提供更多工具或共享信息。
-- Hooks：在生命周期事件里自动运行检查或补充上下文。
+- Hooks：在生命周期事件里自动运行检查或补充上下文（支持在 `plugin.json` 中声明，并走标准 Hook 信任审查流程）。
 - assets：图标、logo、截图等展示素材。
 
 ![image.png](https://cdn.canghecode.com/yanyan/20261010161103498.png)
 
-安装或导入插件时，Codex 通常会要求你确认来源和能力范围：
+安装或导入插件时，Codex 通常会要求你确认来源和能力范围；自 CLI `0.174.0` 起，远程插件的安装和更新还会自动校验签名压缩包的摘要与签名：
 
 ![image.png](https://cdn.canghecode.com/yanyan/20261010161341040.png)
 
@@ -303,6 +303,15 @@ my-plugin/
 使用旧的 Codex 兼容格式时，只有 `plugin.json` 放在 `.codex-plugin/` 目录里，Skills、Hooks 和其他资源仍然放在插件根目录。
 
 两种格式的 MCP 配置也不同：新格式使用根目录下的 `mcp.json`，并要求为每个 MCP server 声明 transport 类型；旧兼容格式则使用 `.mcp.json`。因此，迁移时不能只修改文件名，还需要按照新格式调整文件内容。
+
+## MCP 连接与运行时要点
+
+无论是独立配置还是打包在 Plugin 中的 MCP server，近期 CLI（`0.172.0`–`0.180.0`）新增了几项与日常体验直接相关的能力：
+
+- **默认共享连接与按需启动**：Codex 默认共享 MCP 连接；带有缓存工具列表的可选 stdio MCP server 默认在首次工具调用时按需启动，减少闲置资源占用。
+- **长耗时 MCP 任务实时进度**：支持持续跟踪返回任务句柄的长耗时 MCP 调用，并在 TUI 与 `codex exec` 中实时展示进度。
+- **登录补全与自定义状态栏**：`/mcp login` 支持自动补全 MCP server 名称；本地对话可通过 `/statusline` 选择自定义 MCP 状态栏展示实时信息。
+- **异常恢复与清理**：临时 HTTP 启动失败的 MCP 工具会在后续 turn 自动恢复；Unix 环境下退出或启动失败时会自动清理残留本地 MCP 子进程。
 
 ## 如何选择 Skill 和 Plugin
 
