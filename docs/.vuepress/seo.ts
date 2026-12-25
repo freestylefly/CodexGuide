@@ -66,7 +66,11 @@ export const pageDescriptions: Record<string, string> = {
   "/advanced/09-config-toml.html": "Codex config.toml 配置指南，说明模型、沙盒、审批、profiles、MCP 和个人本地配置的组织方式。",
   "/advanced/10-team-playbook.html": "Codex 团队实践指南，整理 AGENTS.md、PR、排障、知识库、任务模板和团队推广方法。",
   "/advanced/11-troubleshooting.html": "Codex 排障手册，汇总登录、安装、权限、依赖、命令失败和任务执行异常的定位与恢复路径。",
+  "/advanced/14-gpt-63-astra-guide.html": "GPT-6.3 Astra 与 Persistent mode（∞）上手指南，说明模型选型、音视频原生理解、长任务写法、上下文扩展与额度控制。",
+  "/advanced/15-skydive-guide.html": "Skydive 上手指南，说明 macOS 与 Windows 平台要求、语音与文字实时控电脑、随时打断接管、连按两次 Esc 急停、自定义指令配置与安全边界。",
+  "/advanced/16-chat-work-shared-usage.html": "Chat 与 Work 合并及共享额度指南，说明 2026 年 12 月 ChatGPT 与 Codex 的入口分工、Instant 与高推理能力边界、共享额度计费规则与省额规划。",
   "/recipes/00-index.html": "Codex 非开发工作流指南，说明如何用于文档、学习、研究、内容整理、知识库和团队运营任务。",
+  "/recipes/19-blender-yuanmingyuan.html": "Codex 与 Blender 实战案例，以作者亲历复盘的方式，拆解用 GPT-6.3 Astra 持续模式通过 Python 代码搭建圆明园三维场景、做工程体检与分级渲染的完整工作流。",
 
   "/manual/01-codex-updates.html": "近期 Codex 更新中文摘要，依据 OpenAI 官方 Codex changelog 自 2025 年起整理。",
   "/manual/02-credits.html": "CodexGuide 参考来源与致谢，整理案例中涉及的第三方工具、官方文档、仓库链接和内容来源。",
