@@ -60,10 +60,13 @@ Codex 是 OpenAI 官方出品的智能体，能够读项目、写代码、运行
 - 排查常见问题
 - 使用 [Codex Memories](../advanced/12-memories.md) 延续以前的工作经验
 - 使用 [Computer History](../advanced/13-computer-history.md) 找回最近的文件和工作进度
+- 使用 [GPT-6.3 Astra 与 Persistent mode](../advanced/14-gpt-63-astra-guide.md) 处理音视频理解与长周期自主任务
+- 使用 [Skydive](../advanced/15-skydive-guide.md) 通过语音和文字实时控制电脑并守住安全边界
+- 理解 [Chat 与 Work 合并及共享额度](../advanced/16-chat-work-shared-usage.md)，分清入口分工并合理规划用量
 
 ### **[实战案例](/recipes/)** 
 
-学了许多知识却无从下手？CodexGuide 提供了 17 个真实场景的示例，学习真实的 Codex 工作流经验分享：
+学了许多知识却无从下手？CodexGuide 提供了 19 个真实场景的示例，学习真实的 Codex 工作流经验分享：
 - 用 PPT Skill 生成演示文稿
 - 用 Draw.io MCP 绘制架构图
 - 用 Playwright MCP 操作浏览器
@@ -81,6 +84,8 @@ Codex 是 OpenAI 官方出品的智能体，能够读项目、写代码、运行
 - 用 Hatch Pet 生成桌面宠物
 - 用安卓手机远程操控 Codex
 - 用桌面宠物显示任务状态
+- 用 codex-profiles 分开个人与工作环境
+- 用 Blender 与 GPT-6.3 Astra 复原大火前的圆明园
 
 
 

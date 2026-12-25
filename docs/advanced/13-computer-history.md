@@ -266,4 +266,5 @@ Computer History 会读取应用和网站中的文字。如果页面中藏有试
 
 ## 下一步
 
-如果还不了解本地记忆的开启方式和隐私设置，先阅读 [Codex Memories：让 Codex 记住以前的工作](./12-memories.md)。
+- 如果还不了解本地记忆的开启方式和隐私设置，先阅读 [Codex Memories：让 Codex 记住以前的工作](./12-memories.md)。
+- 下一步：[GPT-6.3 Astra 与 Persistent mode 上手指南](./14-gpt-63-astra-guide.md)。

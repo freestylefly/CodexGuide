@@ -7,7 +7,7 @@ permalink: /advanced/
 <SectionIntro section="advanced" />
 
 ::: tip 最后核对
-官方资料最后核对日期：2026-10-12。本页是进阶教程索引，涉及费用、上下文、AGENTS.md、Skills、Plugins、权限、自动化、Hooks、沙盒、线程管理、配置和团队实践的细节，请以 [ChatGPT 与 Codex 文档入口](https://learn.chatgpt.com/docs) 与各章节引用的官方资料为准。
+官方资料最后核对日期：2026-12-25。本页是进阶教程索引，涉及费用、上下文、AGENTS.md、Skills、Plugins、权限、自动化、Hooks、沙盒、线程管理、配置和团队实践的细节，请以 [ChatGPT 与 Codex 文档入口](https://learn.chatgpt.com/docs) 与各章节引用的官方资料为准。
 :::
 
 # 进阶教程
@@ -32,6 +32,9 @@ permalink: /advanced/
 11. [排障手册](./11-troubleshooting.md)
 12. [Codex Memories：让 Codex 记住以前的工作](./12-memories.md)
 13. [Computer History：找回最近在电脑上做过的事](./13-computer-history.md)
+14. [GPT-6.3 Astra 与 Persistent mode 上手指南](./14-gpt-63-astra-guide.md)
+15. [Skydive 上手指南：用语音和文字实时控制电脑](./15-skydive-guide.md)
+16. [Chat 与 Work 合并及共享额度指南](./16-chat-work-shared-usage.md)
 
 ## 按需求阅读
 
@@ -44,6 +47,9 @@ permalink: /advanced/
 - 想组织长期或并行任务：阅读[自动线程管理](./08-thread-management.md)。
 - 想让 Codex 在新聊天中继续使用以前的工作经验：阅读 [Codex Memories](./12-memories.md)。
 - 想找回最近看过的文件、网页或工作进度：阅读 [Computer History](./13-computer-history.md)。
+- 想上手 GPT-6.3 Astra、音视频原生理解和 `∞` Persistent mode：阅读 [GPT-6.3 Astra 与 Persistent mode 上手指南](./14-gpt-63-astra-guide.md)。
+- 想用语音或文字实时控制 Mac / Windows 电脑并随时打断接管：阅读 [Skydive 上手指南](./15-skydive-guide.md)。
+- 想理清 Chat 与 Work 合并后的入口分工与共享额度规则：阅读 [Chat 与 Work 合并及共享额度指南](./16-chat-work-shared-usage.md)。
 - 想在团队中推广 Codex：阅读[团队实践](./10-team-playbook.md)。
 
 ## 学完能做到什么
@@ -61,6 +67,9 @@ permalink: /advanced/
 - 提供排障手册。帮助你快速定位和解决问题。
 - 了解 Memories。让 Codex 在新的聊天中继续使用以前工作中整理出的有用信息。
 - 了解 Computer History。在 macOS 上查找、回顾和清理最近的电脑活动。
+- 了解 GPT-6.3 Astra 与 Persistent mode。知道何时切旗舰模型、如何用音视频自检并稳妥跑完长周期任务。
+- 了解 Skydive。掌握语音与文字实时控电脑、随时接管、连按两次 `Esc` 急停与桌面安全红线。
+- 了解 Chat 与 Work 合并及共享额度。分清 ChatGPT 与 Codex 的工作边界，看懂共享用量计费并养成省额习惯。
 
 ## 下一步
 

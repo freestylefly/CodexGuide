@@ -7,18 +7,18 @@ permalink: /recipes/
 <SectionIntro section="recipes" />
 
 ::: tip 最后核对
-资料最后核对日期：2026-09-04。本页是实战案例索引，Codex 官方能力请以 [Codex 官方文档总览](https://learn.chatgpt.com/docs)、[Codex Skills 官方文档](https://learn.chatgpt.com/docs/build-skills)、[Codex Plugins 官方文档](https://learn.chatgpt.com/docs/plugins) 与 [Codex 用例](https://learn.chatgpt.com/use-cases) 为准；第三方工具以各案例中的原仓库和官方页面为准。
+资料最后核对日期：2026-12-25。本页是实战案例索引，Codex 官方能力请以 [Codex 官方文档总览](https://learn.chatgpt.com/docs)、[Codex Skills 官方文档](https://learn.chatgpt.com/docs/build-skills)、[Codex Plugins 官方文档](https://learn.chatgpt.com/docs/plugins) 与 [Codex 用例](https://learn.chatgpt.com/use-cases) 为准；第三方工具以各案例中的原仓库和官方页面为准。
 :::
 
 # 实战案例库
 
-这里收集可复现、可改写、可迁移到真实工作流里的 Codex 使用案例。当前版本已收录 18 个案例，覆盖 Skill、MCP、浏览器自动化、知识库、临床文献综述、移动端协同、命名本地环境、个性化工作台、设计稿、团队协作、远程排障和 CI 自动修复。
+这里收集可复现、可改写、可迁移到真实工作流里的 Codex 使用案例。当前版本已收录 19 个案例，覆盖 Skill、MCP、3D 建模渲染、浏览器自动化、知识库、临床文献综述、移动端协同、命名本地环境、个性化工作台、设计稿、团队协作、远程排障和 CI 自动修复。
 
 ## 当前案例概览
 
 | 类型 | 已收录案例 | 适合学习什么 |
 | --- | --- | --- |
-| 内容生产与表达 | PPT Skill、Draw.io MCP、HyperFrames | 把一句话需求转成演示文稿、架构图和动画视频 |
+| 内容生产与表达 | PPT Skill、Draw.io MCP、HyperFrames、Blender 圆明园 3D 复原 | 把一句话需求转成演示文稿、架构图、动画视频和可编辑三维工程 |
 | 知识库与个人工作台 | Obsidian、LLM Wiki、Notion MCP | 在笔记、Wiki、知识空间中组织资料和生成内容 |
 | 医学科研与证据整理 | 临床文献综述 | 把研究问题拆成 PICO、证据表、局限性和安全边界 |
 | 移动协同与个性化工作台 | 安卓手机远程操控、Hatch Pet、桌面宠物 | 在手机端跟进桌面任务，并用自定义宠物和桌面状态反馈优化工作台体验 |
@@ -27,7 +27,7 @@ permalink: /recipes/
 | 本地环境与身份边界 | codex-profiles | 为 CLI 和命名 Desktop 窗口选择独立本地状态，并理解仍然共享的 OS 与服务端边界 |
 | 发布与工程运维 | DKFile、云服务器远程修 Bug、GitHub Actions CI 修复 | 从本地/远程环境到自动修复流程的完整闭环 |
 
-## 18 个案例清单
+## 19 个案例清单
 
 | 编号 | 案例 | 核心场景 | 推荐入口 | 验证重点 |
 | --- | --- | --- | --- | --- |
@@ -49,12 +49,14 @@ permalink: /recipes/
 | 16 | [Codex × 安卓手机：扫码连接，远程操控](../recipes/16-android-remote-control.md) | 手机端配对并管理桌面任务 | ChatGPT App / Desktop App | 账号一致、网络、防火墙、连接状态 |
 | 17 | [Codex × 桌面宠物：显示任务状态](../recipes/17-desktop-pet.md) | 用桌面宠物显示任务进度和完成状态 | 桌面 App | 宠物唤醒、任务状态、提醒反馈 |
 | 18 | [Codex × codex-profiles：分开个人与工作环境](../recipes/18-codex-profiles.md) | 为不同 Codex 场景选择独立本地状态 | CLI / macOS App | CODEX_HOME、命名窗口、账号与安全边界 |
+| 19 | [Codex × Blender：用 GPT-6.3 Astra 复原大火前的圆明园](../recipes/19-blender-yuanmingyuan.md) | 用持续模式编写 Blender 脚本完成大型三维场景复原与分级渲染 | 桌面 App / CLI / Blender | 工程实例化、史料与推演边界、分级渲染验收 |
 
 ## 怎么选择先看哪个
 
 如果你刚开始看实战案例，建议按目标选：
 
 - 想快速看到效果：先看 [PPT Skill](../recipes/01-ppt-skill-walkthrough.md)、[Draw.io MCP](../recipes/02-drawio-mcp.md)、[DKFile](../recipes/10-dkfile-deploy-codex.md)。
+- 想学习 GPT-6.3 Astra 持续模式与 3D 工程闭环：看 [Blender 圆明园 3D 复原](../recipes/19-blender-yuanmingyuan.md)，重点学习工程规范、历史考据记录与分级渲染。
 - 想学习 MCP：先看 [Playwright MCP](../recipes/03-playwright-mcp.md)、[Figma MCP](../recipes/08-figma-mcp-codex.md)、[Notion MCP](../recipes/09-notion-mcp-codex.md)。
 - 想把 Codex 放进知识工作流：先看 [Obsidian](../recipes/05-obsidian-codex.md)、[LLM Wiki](../recipes/07-llm-wiki-codex.md)、[飞书 CLI](../recipes/06-feishu-cli-codex.md)。
 - 想做医学科研资料整理：先看 [临床文献综述](../recipes/14-clinical-literature-review.md)，重点学习如何把事实、推断和安全边界分开。
@@ -68,7 +70,7 @@ permalink: /recipes/
 
 | 状态 | 案例 | 说明 |
 | --- | --- | --- |
-| 已形成完整流程 | PPT Skill、Playwright MCP、Obsidian、飞书 CLI、临床文献综述、Hatch Pet、桌面宠物、安卓手机远程操控、codex-profiles、远程修 Bug、GitHub Actions CI 修复 | 有明确安装、使用步骤或完整操作链路 |
+| 已形成完整流程 | PPT Skill、Playwright MCP、Obsidian、飞书 CLI、临床文献综述、Hatch Pet、桌面宠物、安卓手机远程操控、codex-profiles、Blender 圆明园 3D 复原、远程修 Bug、GitHub Actions CI 修复 | 有明确安装、使用步骤或完整操作链路 |
 | 偏工具接入教程 | Draw.io MCP、Figma MCP、Notion MCP、DKFile、Chrome 浏览器插件 | 重点在接入方式、典型任务和安全边界 |
 | 偏场景展示 | HyperFrames、LLM Wiki | 重点展示 Codex 与创作/知识库场景的组合方式 |
 
